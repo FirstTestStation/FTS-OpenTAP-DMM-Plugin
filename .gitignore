@@ -1,0 +1,14 @@
+# Ignore Visual Studio temporary files, build results, and
+# user-specific files
+/.vscode
+.vs/
+obj/
+bin/
+*.json
+
+**/Results/
+**/ScopeRef/
+
+
+
+

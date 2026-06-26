@@ -1,0 +1,69 @@
+﻿<Project Sdk="Microsoft.NET.Sdk" ToolsVersion="Current">
+  <PropertyGroup>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <TargetFrameworkIdentifier></TargetFrameworkIdentifier>
+    <TargetFrameworkVersion></TargetFrameworkVersion>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <DebugWith>Editor</DebugWith>
+  </PropertyGroup>
+    
+  <PropertyGroup>
+    <OpenTapPackageDefinitionPath>package.xml</OpenTapPackageDefinitionPath>
+    <CreateOpenTapPackage>false</CreateOpenTapPackage>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <CreateOpenTapPackage>true</CreateOpenTapPackage>
+  </PropertyGroup>
+
+ 
+    <ItemGroup>
+      <Content Include="DmmModels\*.xml">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      <Content Include="Validation\*.TapPlan">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+    </ItemGroup>
+
+    <!-- Pour tap package create : copie aussi dans Packages/FTS_DMM/ -->
+    <Target Name="CopyToPackagesFolder" AfterTargets="Build">
+      <ItemGroup>
+        <DmmModelFiles Include="$(OutDir)DmmModels\*.xml" />
+        <ValidationFiles Include="$(OutDir)Validation\*.TapPlan" />
+        <ValidationFiles Include="$(OutDir)Validation\*.TapSettings" />
+      </ItemGroup>
+
+      <MakeDir Directories="$(OutDir)Packages\FTS_DMM\DmmModels" />
+      <MakeDir Directories="$(OutDir)Packages\FTS_DMM\Validation" />
+
+      <Copy SourceFiles="@(DmmModelFiles)" DestinationFolder="$(OutDir)Packages\FTS_DMM\DmmModels\" />
+      <Copy SourceFiles="@(ValidationFiles)" DestinationFolder="$(OutDir)Packages\FTS_DMM\Validation\" />
+    </Target>
+    <ItemGroup>
+      <PackageReference Include="OpenTAP" Version="9.32.3" />
+    </ItemGroup>
+
+
+  <ItemGroup>
+    <Content Update="DmmModels\Keysight_34401A.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Validation\Fluke_8808A_True_Validation.TapPlan">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Validation\Keysight_34401A_Validation.TapPlan">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

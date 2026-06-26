@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package Name="FTS_DMM"
+         xmlns="http://opentap.io/schemas/package"
+         InfoLink="https://firstteststation.github.io/FTS_Website/"
+         Version="1.0.0"
+         OS="Windows,Linux">
+
+  <Description>
+    FTS_DMM is a generic OpenTAP DMM plugin that supports SCPI-based instruments
+    using XML-defined command sets. Test steps are fully generic (function,
+    measure, direct command, direct query), and adding support for a new DMM
+    requires only adding a new XML file—no code changes needed.
+
+    More information: https://firstteststation.github.io/FTS_Website/
+  </Description>
+
+  <Owner>FirstTestStation</Owner>
+
+  <Files>
+
+    <!-- Main Plugin -->
+    <File Path="Packages/FTS_DMM/FTS_DMM.dll" SourcePath="FTS_DMM.dll">
+      <SetAssemblyInfo Attributes="Version"/>
+    </File>
+
+
+    <File Path="Packages/FTS_DMM/DmmModels/*.xml"
+      SourcePath="Packages/FTS_DMM/DmmModels/*.xml" />
+
+    <File Path="Packages/FTS_DMM/Validation/*.TapPlan"
+          SourcePath="Packages/FTS_DMM/Validation/*.TapPlan" />
+    
+ 
+
+  </Files>
+
+</Package>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DmmModels>
+
+  <Dmm Model="Keysight_34401A" IsDualDisplay="false">
+
+    <CommunicationSettings>
+      <!-- Standard SCPI — no prompt characters -->
+      <SuccessPrompt></SuccessPrompt>
+      <CommandErrorPrompt></CommandErrorPrompt>
+      <ExecutionErrorPrompt></ExecutionErrorPrompt>
+      <UseOpcSync>true</UseOpcSync>
+    </CommunicationSettings>
+
+
+    <GlobalSpeeds>
+      <Speed Name=""        ScpiValue="" />
+      <Speed Name="Fast"    ScpiValue="0.02" />
+      <Speed Name="Medium"  ScpiValue="1" />
+      <Speed Name="Slow"    ScpiValue="10" />
+    </GlobalSpeeds>
+
+    <!--
+      Trigger Sources:
+        IMM  = Immediate (auto-trigger, default)
+        BUS  = Software trigger via *TRG
+        EXT  = External rear-panel trigger
+    -->
+    <TriggerSettings>
+      <Source Name=""          Command=""                    ScpiValue="" />
+      <Source Name="Immediate" Command="TRIG:SOUR IMM"       ScpiValue="IMM" />
+      <Source Name="Bus"       Command="TRIG:SOUR BUS"       ScpiValue="BUS" />
+      <Source Name="External"  Command="TRIG:SOUR EXT"       ScpiValue="EXT" />
+    </TriggerSettings>
+
+    <!--
+      Trigger Sequences:
+        Immediate : INIT → READ? (blocks until measurement complete)
+        Bus       : INIT → *TRG → FETC?
+        External  : INIT → FETC? (waits for rear EXT TRIG pulse)
+    -->
+    <TriggerSequence Name="Immediate">
+      <Step Order="1" Name="Fetch" Command="READ?" />
+    </TriggerSequence>
+
+    <TriggerSequence Name="Bus">
+      <Step Order="1" Name="Initiate" Command="INIT" />
+      <Step Order="2" Name="Force"    Command="*TRG" />
+      <Step Order="3" Name="Fetch"    Command="FETC?" />
+    </TriggerSequence>
+
+    <TriggerSequence Name="External">
+      <Step Order="1" Name="Initiate" Command="INIT" />
+      <Step Order="2" Name="Fetch"    Command="FETC?" />
+    </TriggerSequence>
+
+    <CommonCommands>
+      <!-- Range: sent as numeric value e.g. VOLT:DC:RANG 10 -->
+      <RangeCommand>SENS:{Func}:RANG {Range}</RangeCommand>
+      <RangeQuery>SENS:{Func}:RANG?</RangeQuery>
+      <!-- NPLC speed — valid for DC Volt, DC Current, Resistance only -->
+      <RateCommand>SENS:{Func}:NPLC {Speed}</RateCommand>
+      <RateQuery>SENS:{Func}:NPLC?</RateQuery>
+      <!-- Function query -->
+      <FuncQuery>FUNC?</FuncQuery>
+      <!-- Trigger query -->
+      <TriggerQuery>TRIG:SOUR?</TriggerQuery>
+      <!-- Auto range -->
+      <AutoRangeCommand>SENS:{Func}:RANG:AUTO ON</AutoRangeCommand>
+      <AutoRangeQuery>SENS:{Func}:RANG:AUTO?</AutoRangeQuery>
+      <AutoRangeExpectedValue>1</AutoRangeExpectedValue>
+      <!-- Remote / Local -->
+      <RemoteCommand></RemoteCommand>
+      <LocalCommand>SYST:LOC</LocalCommand>
+      <!-- No secondary display on 34401A -->
+      <DisableSecondaryCommand></DisableSecondaryCommand>
+    </CommonCommands>
+
+    <RangeGroups>
+
+      <RangeGroup Name="Volt_DC">
+        <Range Name=""       ScpiValue="" />
+        <Range Name="Auto"   ScpiValue="AUTO" />
+        <Range Name="100mV"  ScpiValue="0.1" />
+        <Range Name="1V"     ScpiValue="1" />
+        <Range Name="10V"    ScpiValue="10" />
+        <Range Name="100V"   ScpiValue="100" />
+        <Range Name="1000V"  ScpiValue="1000" />
+      </RangeGroup>
+
+      <RangeGroup Name="Volt_AC">
+        <Range Name=""       ScpiValue="" />
+        <Range Name="Auto"   ScpiValue="AUTO" />
+        <Range Name="100mV"  ScpiValue="0.1" />
+        <Range Name="1V"     ScpiValue="1" />
+        <Range Name="10V"    ScpiValue="10" />
+        <Range Name="100V"   ScpiValue="100" />
+        <Range Name="750V"   ScpiValue="750" />
+      </RangeGroup>
+
+      <RangeGroup Name="Current_DC">
+        <Range Name=""       ScpiValue="" />
+        <Range Name="Auto"   ScpiValue="AUTO" />
+        <Range Name="10mA"   ScpiValue="0.01" />
+        <Range Name="100mA"  ScpiValue="0.1" />
+        <Range Name="1A"     ScpiValue="1" />
+        <Range Name="3A"     ScpiValue="3" />
+      </RangeGroup>
+
+      <RangeGroup Name="Current_AC">
+        <Range Name=""       ScpiValue="" />
+        <Range Name="Auto"   ScpiValue="AUTO" />
+        <Range Name="10mA"   ScpiValue="0.01" />
+        <Range Name="100mA"  ScpiValue="0.1" />
+        <Range Name="1A"     ScpiValue="1" />
+        <Range Name="3A"     ScpiValue="3" />
+      </RangeGroup>
+
+      <RangeGroup Name="Resistance_2W">
+        <Range Name=""       ScpiValue="" />
+        <Range Name="Auto"   ScpiValue="AUTO" />
+        <Range Name="100Ω"   ScpiValue="100" />
+        <Range Name="1kΩ"    ScpiValue="1E3" />
+        <Range Name="10kΩ"   ScpiValue="10E3" />
+        <Range Name="100kΩ"  ScpiValue="100E3" />
+        <Range Name="1MΩ"    ScpiValue="1E6" />
+        <Range Name="10MΩ"   ScpiValue="10E6" />
+        <Range Name="100MΩ"  ScpiValue="100E6" />
+      </RangeGroup>
+
+      <RangeGroup Name="Fixed_Auto">
+        <Range Name="Auto" ScpiValue="" />
+      </RangeGroup>
+
+    </RangeGroups>
+
+    <!-- Functions -->
+
+    <Commands>
+      <Command Name="SYST:REM"   Scpi="SYST:REM"   Description="Enter remote mode (disable front panel)" />
+      <Command Name="SYST:LOC"   Scpi="SYST:LOC"   Description="Return to local mode (enable front panel)" />
+      <Command Name="*RST"       Scpi="*RST"       Description="Reset instrument to factory defaults" />
+      <Command Name="*CLS"       Scpi="*CLS"       Description="Clear status registers" />
+      <Command Name="SYST:ERR?"  Scpi="SYST:ERR?"  Description="Query error queue" />
+    </Commands>
+
+    <Function Name=""
+              ConfigCommandPrimary=""
+              ConfigCommandSecondary=""
+              ScpiValue="" />
+
+    <!--
+      CONF:VOLT:DC configures function + resets range to auto.
+      Range is then set separately via SENS:VOLT:DC:RANG {Range}.
+      FuncScpiValue matches short form returned by FUNC? query.
+    -->
+    <Function Name="DC Volt"
+              ConfigCommandPrimary="CONF:VOLT:DC"
+              ConfigCommandSecondary=""
+              ScpiValue="VOLT:DC"
+              FuncScpiToken="VOLT:DC"
+              RangeGroup="Volt_DC" />
+
+    <Function Name="AC Volt"
+              ConfigCommandPrimary="CONF:VOLT:AC"
+              ConfigCommandSecondary=""
+              ScpiValue="VOLT:AC"
+              FuncScpiToken="VOLT:AC"
+              RangeGroup="Volt_AC" />
+
+    <Function Name="DC Current"
+              ConfigCommandPrimary="CONF:CURR:DC"
+              ConfigCommandSecondary=""
+              ScpiValue="CURR:DC"
+              FuncScpiToken="CURR:DC"
+              RangeGroup="Current_DC" />
+
+    <Function Name="AC Current"
+              ConfigCommandPrimary="CONF:CURR:AC"
+              ConfigCommandSecondary=""
+              ScpiValue="CURR:AC"
+              FuncScpiToken="CURR:AC"
+              RangeGroup="Current_AC" />
+
+    <Function Name="2-Wire Resistance"
+              ConfigCommandPrimary="CONF:RES"
+              ConfigCommandSecondary=""
+              ScpiValue="RES"
+              FuncScpiToken="RES"
+              RangeGroup="Resistance_2W" />
+
+    <Function Name="4-Wire Resistance"
+              ConfigCommandPrimary="CONF:FRES"
+              ConfigCommandSecondary=""
+              ScpiValue="FRES"
+              FuncScpiToken="FRES"
+              RangeGroup="Resistance_2W" />
+
+    <Function Name="Frequency"
+              ConfigCommandPrimary="CONF:FREQ"
+              ConfigCommandSecondary=""
+              ScpiValue="FREQ"
+              FuncScpiToken="FREQ"
+              RangeGroup="Fixed_Auto">
+      <SpeedProfiles>
+        <Speed Name="Default" ScpiValue="" />
+      </SpeedProfiles>
+    </Function>
+
+    <Function Name="Period"
+              ConfigCommandPrimary="CONF:PER"
+              ConfigCommandSecondary=""
+              ScpiValue="PER"
+              FuncScpiToken="PER"
+              RangeGroup="Fixed_Auto">
+      <SpeedProfiles>
+        <Speed Name="Default" ScpiValue="" />
+      </SpeedProfiles>
+    </Function>
+
+    <Function Name="Continuity"
+              ConfigCommandPrimary="CONF:CONT"
+              ConfigCommandSecondary=""
+              ScpiValue="CONT"
+              FuncScpiToken="CONT"
+              RangeGroup="Fixed_Auto">
+      <SpeedProfiles>
+        <Speed Name="Default" ScpiValue="" />
+      </SpeedProfiles>
+    </Function>
+
+    <Function Name="Diode"
+              ConfigCommandPrimary="CONF:DIOD"
+              ConfigCommandSecondary=""
+              ScpiValue="DIOD"
+              FuncScpiToken="DIOD"
+              RangeGroup="Fixed_Auto">
+      <SpeedProfiles>
+        <Speed Name="Default" ScpiValue="" />
+      </SpeedProfiles>
+    </Function>
+
+  </Dmm>
+</DmmModels>
