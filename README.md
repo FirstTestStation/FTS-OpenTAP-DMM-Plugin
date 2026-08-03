@@ -2,16 +2,16 @@
 
 An [OpenTAP](https://www.opentap.io/) plugin providing test steps and instrument definitions for bench Digital Multimeters. Designed for automated validation, characterization, and production test plans.
 
-> **Development note:** This plugin was developed with significant assistance from [Claude](https://www.anthropic.com/claude) (Anthropic AI). Claude contributed to the architecture design, C# implementation, XML definition format, SCPI command mapping, TapPlan generation, and this documentation. The instrument responses for the Fluke 8808A profile were validated against a physical unit; Claude helped interpret the results and align the simulator behavior accordingly.
+> **Development note:** This plugin was developed with significant assistance from [Claude](https://www.anthropic.com/claude) (Anthropic AI). Claude contributed to the architecture design, C# implementation, XML definition format, SCPI command mapping, TapPlan generation, and this documentation. The instrument responses for the Fluke 8808A profile were validated against a physical unit;
 
 ---
 
 ## Supported Instruments
 
-| Model | Interface | Dual Display | Simulator Profile |
+| Model | Interface | Dual Display | Validated|
 |---|---|---|---|
-| Fluke 8808A | RS-232 | ✓ | `Fluke_8808A_Sim.xml` |
-| Keysight 34401A | RS-232 / GPIB | — | `Keysight_34401A_Sim.xml` |
+| Fluke 8808A | RS-232 | ✓ |  Yes |
+| Keysight 34401A | RS-232 / GPIB | |  No |
 
 Adding support for a new model requires only a new XML definition file — no C# code changes.
 
@@ -192,7 +192,7 @@ dotnet build -c Release
 tap package create package.xml
 ```
 
-This produces `FTS_DMM.TapPackage` containing the DLL and all XML definition files.
+This produces `FTS_DMM.1.0.0.TapPackage` containing the DLL and all XML definition files.
 
 ### Install
 
@@ -202,23 +202,6 @@ tap package install FTS_DMM.TapPackage
 
 ---
 
-## Running Without Hardware
-
-Use the companion **FTS_SIM** application to run TapPlans against a virtual instrument over a virtual COM port pair.
-
-1. Create a virtual COM port pair (e.g. `COM10` ↔ `COM11`) using [com0com](https://sourceforge.net/projects/com0com/)
-2. Start FTS_SIM on `COM10` with the appropriate profile:
-   ```bash
-   FTS_SIM.exe COM10 Profiles/Fluke_8808A_Sim.xml
-   ```
-3. Configure the FTS_DMM instrument resource in OpenTAP to connect to `COM11`
-4. Run any TapPlan normally
-
-The simulator replicates real instrument behavior including dynamic query state, parameterized command handling, and the `=>` success prompt used by the Fluke 8808A.
-
-→ See [`FTS_SIM/README.md`](../FTS_SIM/README.md) for full simulator documentation.
-
----
 
 ## Fluke 8808A — Confirmed Behaviors
 
@@ -242,7 +225,6 @@ These behaviors were verified by running a full validation TapPlan on a physical
 2. Set `Model` and `IsDualDisplay` on the `<Dmm>` element
 3. Define `RangeGroups`, `Functions`, `Commands`, `CommandsWithParam`, and `Queries`
 4. Add the file to `package.xml` under `<Files>`
-5. Create a matching simulator profile in `FTS_SIM/Profiles/` for offline testing
 
 No C# code changes required.
 

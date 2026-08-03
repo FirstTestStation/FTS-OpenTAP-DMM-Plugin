@@ -1,4 +1,4 @@
-﻿using OpenTap;
+using OpenTap;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -168,15 +168,15 @@ namespace FTS_DMM
         /// Sends a command and then queries the hardware to verify the value matches.
         /// Throws an exception if validation fails.
         /// </summary>
-        public void ScpiCommandValidated(string setCommand, string validateQuery, string expectedValue)
+        public bool ScpiCommandValidated(string setCommand, string validateQuery, string expectedValue)
         {
-            if (string.IsNullOrEmpty(setCommand)) return;
+            if (string.IsNullOrEmpty(setCommand)) return true; // nothing to do, not a failure
 
             // 1. Send Command
             ExecuteCommand(setCommand);
 
             // 2. Skip validation if no query provided
-            if (string.IsNullOrEmpty(validateQuery)) return;
+            if (string.IsNullOrEmpty(validateQuery)) return true;
 
             TapThread.Sleep(50); // Processing delay
 
@@ -186,12 +186,12 @@ namespace FTS_DMM
             // 4. Compare
             if (!string.Equals(actualValue?.Trim(), expectedValue?.Trim(), StringComparison.OrdinalIgnoreCase))
             {
-                string error = $"Validation Failed! Cmd: {setCommand} | Expected: {expectedValue} | Actual: {actualValue}";
-                Log.Error(error);
-                throw new Exception(error); // This triggers Verdict.Fail in the TestStep
+                Log.Error($"Validation Failed! Cmd: {setCommand} | Expected: {expectedValue} | Actual: {actualValue}");
+                return false;
             }
 
             Log.Debug($"Validated: {setCommand} -> {actualValue}");
+            return true;
         }
 
         public string ExecuteCommand(string command, bool expectQuery = false)
@@ -248,18 +248,22 @@ namespace FTS_DMM
 
         #region Low-Level IO
 
-        public void WaitForIdle()
+        public bool WaitForIdle()
         {
             try
             {
-                // Standard SCPI way to wait for all pending operations to complete
                 string result = ExecuteCommand("*OPC?", expectQuery: true);
-                if (result.Trim() != "1")
+                if (result?.Trim() != "1")
+                {
                     Log.Warning("Instrument did not return '1' for *OPC?. Status might be uncertain.");
+                    return false;
+                }
+                return true;
             }
             catch (Exception ex)
             {
                 Log.Error($"Synchronization failed: {ex.Message}");
+                return false;
             }
         }
 

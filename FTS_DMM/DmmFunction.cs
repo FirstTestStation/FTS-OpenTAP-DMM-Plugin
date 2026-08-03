@@ -75,15 +75,22 @@ namespace FTS_DMM
                         : funcDef.ConfigCommandSecondary;
 
                     string funcQuery = ResolveTokens(def.CommonCommands.FuncQuery, rangeScpi, speedScpi, displayIndex, funcToken);
-                    string expected  = !string.IsNullOrEmpty(funcDef.ScpiValue) ? funcDef.ScpiValue : configCmd;
+                    string expected = !string.IsNullOrEmpty(funcDef.ScpiValue) ? funcDef.ScpiValue : configCmd;
 
                     if (!string.IsNullOrEmpty(configCmd))
                     {
                         Log.Info($"Setting Function: {Function} (Display {displayIndex})");
-                        Dmm.ScpiCommandValidated(
+                        bool ok = Dmm.ScpiCommandValidated(
                             ResolveTokens(configCmd, rangeScpi, speedScpi, displayIndex, funcToken),
                             funcQuery,
                             expected);
+
+                        if (!ok)
+                        {
+                            Log.Error($"Function verification failed: {Function}");
+                            UpgradeVerdict(Verdict.Fail);
+                            return;
+                        }
 
                         if (IsPrimaryDisplay)
                             Dmm.ActiveFunctionPrimary = Function;
@@ -101,8 +108,8 @@ namespace FTS_DMM
 
                     if (rangeScpi == "AUTO")
                     {
-                        finalCmd     = ResolveTokens(def.CommonCommands.AutoRangeCommand, rangeScpi, speedScpi, displayIndex, funcToken);
-                        finalQuery   = ResolveTokens(def.CommonCommands.AutoRangeQuery,   rangeScpi, speedScpi, displayIndex, funcToken);
+                        finalCmd = ResolveTokens(def.CommonCommands.AutoRangeCommand, rangeScpi, speedScpi, displayIndex, funcToken);
+                        finalQuery = ResolveTokens(def.CommonCommands.AutoRangeQuery, rangeScpi, speedScpi, displayIndex, funcToken);
                         expectedResp = def.CommonCommands.AutoRangeExpectedValue;
                     }
                     else
@@ -111,28 +118,42 @@ namespace FTS_DMM
                             ? funcDef.RangeCommand
                             : def.CommonCommands.RangeCommand;
 
-                        finalCmd     = ResolveTokens(rangeTemplate, rangeScpi, speedScpi, displayIndex, funcToken);
-                        finalQuery   = ResolveTokens(def.CommonCommands.RangeQuery, rangeScpi, speedScpi, "1", funcToken);
+                        finalCmd = ResolveTokens(rangeTemplate, rangeScpi, speedScpi, displayIndex, funcToken);
+                        finalQuery = ResolveTokens(def.CommonCommands.RangeQuery, rangeScpi, speedScpi, "1", funcToken);
                         expectedResp = rangeScpi;
                     }
 
                     if (!string.IsNullOrEmpty(finalCmd))
                     {
                         Log.Info($"Setting Range: {SelectedRange}");
-                        Dmm.ScpiCommandValidated(finalCmd, finalQuery, expectedResp);
+                        bool ok = Dmm.ScpiCommandValidated(finalCmd, finalQuery, expectedResp);
+
+                        if (!ok)
+                        {
+                            Log.Error($"Range verification failed: {SelectedRange}");
+                            UpgradeVerdict(Verdict.Fail);
+                            return;
+                        }
                     }
                 }
 
                 // --- 3. SPEED (primary only) ---
                 if (IsPrimaryDisplay && !string.IsNullOrWhiteSpace(SelectedSpeed) && !string.IsNullOrEmpty(speedScpi))
                 {
-                    string rateCmd   = ResolveTokens(def.CommonCommands.RateCommand, rangeScpi, speedScpi, displayIndex, funcToken);
-                    string rateQuery = ResolveTokens(def.CommonCommands.RateQuery,   rangeScpi, speedScpi, displayIndex, funcToken);
+                    string rateCmd = ResolveTokens(def.CommonCommands.RateCommand, rangeScpi, speedScpi, displayIndex, funcToken);
+                    string rateQuery = ResolveTokens(def.CommonCommands.RateQuery, rangeScpi, speedScpi, displayIndex, funcToken);
 
                     if (!string.IsNullOrEmpty(rateCmd))
                     {
                         Log.Info($"Setting Speed: {SelectedSpeed}");
-                        Dmm.ScpiCommandValidated(rateCmd, rateQuery, speedScpi);
+                        bool ok = Dmm.ScpiCommandValidated(rateCmd, rateQuery, speedScpi);
+
+                        if (!ok)
+                        {
+                            Log.Error($"Speed verification failed: {SelectedSpeed}");
+                            UpgradeVerdict(Verdict.Fail);
+                            return;
+                        }
                     }
                 }
 
@@ -143,10 +164,17 @@ namespace FTS_DMM
                     if (trigSource != null && !string.IsNullOrEmpty(trigSource.Command))
                     {
                         Log.Info($"Setting Trigger: {SelectedTrigger}");
-                        Dmm.ScpiCommandValidated(
+                        bool ok = Dmm.ScpiCommandValidated(
                             trigSource.Command,
                             def.CommonCommands.TriggerQuery,
                             trigSource.ScpiValue);
+
+                        if (!ok)
+                        {
+                            Log.Error($"Trigger verification failed: {SelectedTrigger}");
+                            UpgradeVerdict(Verdict.Fail);
+                            return;
+                        }
                     }
                 }
 
@@ -157,6 +185,8 @@ namespace FTS_DMM
                 Dmm.ActiveTargetDisplay = TargetDisplay;
 
                 Dmm.WaitForIdle();
+
+                UpgradeVerdict(Verdict.Pass);
             }
             catch (Exception ex)
             {

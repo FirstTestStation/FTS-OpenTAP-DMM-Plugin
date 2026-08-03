@@ -137,49 +137,57 @@ namespace FTS_DMM
         public bool HasTwoParams => HasParamCommand && ScpiParamTemplate.Contains("{Value2}");
 
         // ── Run ──────────────────────────────────────────────────────────────
-
         public override void Run()
         {
-            if (Dmm == null) throw new ArgumentNullException("Dmm");
-
-            // Resolve which command to send — parameterized takes priority over fixed
-            string commandToSend = ResolveCommand();
-
-            if (string.IsNullOrWhiteSpace(commandToSend))
+            try
             {
-                Log.Warning("No command specified — step skipped.");
-                return;
-            }
+                if (Dmm == null) throw new ArgumentNullException("Dmm");
 
-            Log.Info($"Sending: {commandToSend}");
+                // Resolve which command to send — parameterized takes priority over fixed
+                string commandToSend = ResolveCommand();
 
-            if (Validate)
-            {
-                // Send command
-                Dmm.ExecuteCommand(commandToSend, expectQuery: false);
+                if (string.IsNullOrWhiteSpace(commandToSend))
+                {
+                    Log.Warning("No command specified — step skipped.");
+                    UpgradeVerdict(Verdict.Fail);
+                    return;
+                }
 
-                // Send validation query and compare response
-                string actual = (Dmm.ExecuteCommand(ValidationQuery, expectQuery: true) ?? "").Trim();
-                bool isMatch = actual.Equals(ExpectedResponse.Trim(), StringComparison.OrdinalIgnoreCase);
-                Verdict verdict = isMatch ? Verdict.Pass : Verdict.Fail;
-                UpgradeVerdict(verdict);
+                Log.Info($"Sending: {commandToSend}");
 
-                if (isMatch)
-                    Log.Info($"VERDICT PASS: {ValidationQuery} returned '{actual}' (expected '{ExpectedResponse}')");
+                if (Validate)
+                {
+                    // Send command
+                    Dmm.ExecuteCommand(commandToSend, expectQuery: false);
+
+                    // Send validation query and compare response
+                    string actual = (Dmm.ExecuteCommand(ValidationQuery, expectQuery: true) ?? "").Trim();
+                    bool isMatch = actual.Equals(ExpectedResponse.Trim(), StringComparison.OrdinalIgnoreCase);
+                    Verdict verdict = isMatch ? Verdict.Pass : Verdict.Fail;
+                    UpgradeVerdict(verdict);
+
+                    if (isMatch)
+                        Log.Info($"VERDICT PASS: {ValidationQuery} returned '{actual}' (expected '{ExpectedResponse}')");
+                    else
+                        Log.Error($"VERDICT FAIL: {ValidationQuery} returned '{actual}' (expected '{ExpectedResponse}')");
+
+                    PublishString(commandToSend, actual, ExpectedResponse, ExpectedResponse, "strcmp", verdict);
+                }
                 else
-                    Log.Error($"VERDICT FAIL: {ValidationQuery} returned '{actual}' (expected '{ExpectedResponse}')");
+                {
+                    Dmm.ExecuteCommand(commandToSend, expectQuery: false);
+                    UpgradeVerdict(Verdict.Pass); // command sent with no validation requested — treat as Pass
+                }
 
-
-                PublishString(commandToSend, actual, ExpectedResponse, ExpectedResponse, "strcmp", verdict);
-
+                Dmm.WaitForIdle();
             }
-            else
+            catch (Exception ex)
             {
-                Dmm.ExecuteCommand(commandToSend, expectQuery: false);
+                Log.Error($"Step Failed: {ex.Message}");
+                UpgradeVerdict(Verdict.Fail);
             }
-
-            Dmm.WaitForIdle();
         }
+
 
         // ── Private helpers ──────────────────────────────────────────────────
 
