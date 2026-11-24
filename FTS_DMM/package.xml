@@ -30,6 +30,11 @@
     <File Path="Packages/FTS_DMM/Validation/*.TapPlan"
           SourcePath="Packages/FTS_DMM/Validation/*.TapPlan" />
     
+    <File Path="Packages/FTS_DMM/Validation/*.TapSettings"
+      SourcePath="Packages/FTS_DMM/Validation/*.TapSettings" />
+
+    <File Path="Packages/FTS_DMM/Validation/Logs/*.txt"
+  SourcePath="Packages/FTS_DMM/Validation/Logs/*.txt" />
  
 
   </Files>

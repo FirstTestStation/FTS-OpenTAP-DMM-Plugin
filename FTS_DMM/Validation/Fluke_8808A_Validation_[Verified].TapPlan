@@ -1,0 +1,2162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111101" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">1 - Preparation &amp; Initialisation</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="987ae0ea-d1ca-486e-9bf7-0b716bfdc717">
+          <Message>
+            <Base64>U2hvcnQgSW5wdXQgSEkgdG8gSW5wdXQgTE8uIA0KQ29ubmVjdCBCYW5hbmEgdG8gMTBBIGlucHV0IA0KDQpOb3RlOiBETU0gVGltZW91dCBuZWVkIHRvIGJlIHNldCB0byA2IHMNCg0KU2VsZWN0IER1dERtbV9IaV9Mb19TaG9ydC54bWwgaWYgdXNpbmcgRlRTIFNpbXVsYXRvcg==</Base64>
+          </Message>
+          <Title>Preparation</Title>
+          <Buttons>OkCancel</Buttons>
+          <PositiveAnswer>Pass</PositiveAnswer>
+          <NegativeAnswer>Fail</NegativeAnswer>
+          <UseTimeout>false</UseTimeout>
+          <Timeout>5</Timeout>
+          <DefaultAnswer>NotSet</DefaultAnswer>
+          <ShowPicture>false</ShowPicture>
+          <PictureSource />
+          <PictureDescription />
+          <Name Metadata="Step Name">1.1 - Dialog preparation (Connect 10A)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="79ae9ab8-0a6c-49b4-8b4c-1f24507286bf">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>ClearStatus</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">1.2 - DMM Clear Status Register</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111102" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">2 - High Current (10A Terminal)</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmFunction" Id="933bc05a-0fae-4d6d-9ff0-a1d9ef9f5440">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Current</FunctionAlias>
+          <RangeAlias>1A-2A</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">2.1a - Function: DC Current - 2A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="38b5d7a6-d333-4323-92e5-f34156baa8ad">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Adc</MeasuredUnit>
+          <Name Metadata="Step Name">2.1b - Measure: DC Current - 2A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="a4a05435-592e-4cba-a005-7f89352d4970">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Current</FunctionAlias>
+          <RangeAlias>3A-10A</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">2.2a - Function: DC Current - 10A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="411c0d7a-adac-475e-9110-e72919de0ea4">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Adc</MeasuredUnit>
+          <Name Metadata="Step Name">2.2b - Measure: DC Current - 10A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="3ca51b20-1070-45f6-bb23-62450a1e3522">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Current</FunctionAlias>
+          <RangeAlias>1A-2A</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">2.3a - Function: AC Current - 2A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="3beebf7a-bf54-4f71-8f38-cb7859e9b223">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Aac</MeasuredUnit>
+          <Name Metadata="Step Name">2.3b - Measure: AC Current - 2A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="f69235c5-eb46-46f9-8f97-508fcea82f8b">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Current</FunctionAlias>
+          <RangeAlias>3A-10A</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">2.4a - Function: AC Current - 10A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="2700aaf2-2d94-45eb-9834-c115c55d8f3e">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Aac</MeasuredUnit>
+          <Name Metadata="Step Name">2.4b - Measure: AC Current - 10A</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="83e36d9e-22a6-4944-9267-340ffa75e138">
+          <Message>
+            <Base64>RGlzY29ubmVjdCBCYW5hbmEgZnJvbSAxMEEgaW5wdXQgLiAgDQpMYXN0IGRpYWxvZyB1bnRpbCBlbmQgb2YgdGVzdA0KDQpOb3RoaW5nIHRvIGRvIGlmIHVzaW5nIEZUUyBTaW11bGF0b3I=</Base64>
+          </Message>
+          <Title>Preparation</Title>
+          <Buttons>OkCancel</Buttons>
+          <PositiveAnswer>Pass</PositiveAnswer>
+          <NegativeAnswer>Fail</NegativeAnswer>
+          <UseTimeout>false</UseTimeout>
+          <Timeout>5</Timeout>
+          <DefaultAnswer>NotSet</DefaultAnswer>
+          <ShowPicture>false</ShowPicture>
+          <PictureSource />
+          <PictureDescription />
+          <Name Metadata="Step Name">2.5 - Dialog Remove 10A</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111103" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">3 - DC &amp; AC Voltage Measurements</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmFunction" Id="701aba58-d553-4c09-83d8-5467956e5d70">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.1a - Function: DC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="28896895-8049-4a72-acd0-e240cbc79d34">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">3.1b - Measure: DC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="65a934b7-2364-4a74-a210-342e8826ee49">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>100mV-200mV</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.2a - Function: DC Volt - 200mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="e4f017f9-7542-42ee-adf3-acdd18c2d59c">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">3.2b - Measure: DC Volt - 200mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="e02ac964-0880-488c-a572-24ebd96eef64">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>1V-2V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.3a - Function: DC Volt - 2V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="c0b0e638-7f73-42e7-9511-634cc256e949">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">3.3b - Measure: DC Volt - 2V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="37266c73-120c-4108-aa42-21b78b20d38f">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>10V-20V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.4a - Function: DC Volt - 20V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="f33d8efc-968f-4809-867c-13c3d3e2bb58">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">3.4b - Measure: DC Volt - 20V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="99413b32-9ce0-459d-b42f-5d975c14aac7">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>100V-200V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.5a - Function: DC Volt - 200V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="a7ed3d24-9c83-4f79-9c08-42b02010d69d">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">3.5b - Measure: DC Volt - 200V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="06c9e003-0132-415a-9060-1f3117c65406">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>1000V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.6a - Function: DC Volt - 1000V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="53e1ca9e-d873-4f7b-b7c8-69c65f4a8137">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">3.6b - Measure: DC Volt - 1000V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="eaed78d2-01f3-4e4d-9aab-2bc6a3924071">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.7a - Function: AC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="f04fe36c-0373-43b2-ad7b-f998b5dea92d">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">3.7b - Measure: AC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="42b75375-2e18-43de-ac68-58bce0ef5b28">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>100mV-200mV</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.8a - Function: AC Volt - 200mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="29bcd7b2-00df-4933-8395-bdc8ee848cdf">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">3.8b - Measure: AC Volt - 200mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="a24f1577-e03a-47f0-bf16-9f7c315e5bd3">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>1V-2V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.9a - Function: AC Volt - 2V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="19e6d12d-1ece-4df7-a23a-d84ecdb41c78">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">3.9b - Measure: AC Volt - 2V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="76f3ccf0-b5c2-4c87-904a-c921915218a8">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>10V-20V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.10a - Function: AC Volt - 20V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="154b9906-2027-4c5b-b174-2a0154a33117">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">3.10b - Measure: AC Volt - 20V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="cb8941d4-6cb9-4463-bb07-7189aaf9c9b0">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>100V-200V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.11a - Function: AC Volt - 200V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="189e34e0-afad-4f36-ab60-e16e2bb3bc81">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">3.11b - Measure: AC Volt - 200V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="9ec23a64-6221-48d1-9fc7-d2d506239b46">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>750V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.12a - Function: AC Volt - 750V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="da366934-8409-4933-830a-d44a1bbb3561">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">3.12b - Measure: AC Volt - 750V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="393a2740-7a8e-4dc7-8d75-ae8626a5aac6">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC + DC rms Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">3.13a - Function: AC + DC rms Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="91a91a0d-06d1-4b6e-b75b-61f709a79397">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vacdc</MeasuredUnit>
+          <Name Metadata="Step Name">3.13b - Measure: AC + DC rms Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111104" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">4 - Low Current Measurements (mA / uA)</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmFunction" Id="6d029b8a-d5b7-46e1-ab58-91fc70bd1d5e">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Current</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.1a - Function: DC Current - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="38f7668b-af06-4950-8f97-de7e26cecb16">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Adc</MeasuredUnit>
+          <Name Metadata="Step Name">4.1b - Measure: DC Current - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="184c92fc-eb5e-4cc5-9e4b-e7f4de5b51a3">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Current</FunctionAlias>
+          <RangeAlias>200uA</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.2a - Function: DC Current - 200uA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="88f8c525-5ef3-4d40-9b83-146758c13f14">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Adc</MeasuredUnit>
+          <Name Metadata="Step Name">4.2b - Measure: DC Current - 200uA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="a7a079c9-1e1c-4a05-8ff7-00c53c0dd4a4">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Current</FunctionAlias>
+          <RangeAlias>2000uA</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.3a - Function: DC Current - 2000uA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="e09be3e1-1f10-49b1-9446-e0ed7a419a35">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Adc</MeasuredUnit>
+          <Name Metadata="Step Name">4.3b - Measure: DC Current - 2000uA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="83eafa7a-c8ad-4fe9-8262-82a25e6568da">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Current</FunctionAlias>
+          <RangeAlias>10mA-20mA</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.4a - Function: DC Current - 20mA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="9cc572e6-24f6-4f56-be8d-ea2876394521">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Adc</MeasuredUnit>
+          <Name Metadata="Step Name">4.4b - Measure: DC Current - 20mA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="b5c35bbe-32ac-4f0b-987e-b5a37d396705">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Current</FunctionAlias>
+          <RangeAlias>100mA-200mA</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.5a - Function: DC Current - 200mA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="1831a425-a012-4e1b-98de-9424983375f3">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Adc</MeasuredUnit>
+          <Name Metadata="Step Name">4.5b - Measure: DC Current - 200mA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="29b4e715-3432-47c2-8401-ca7ce548b507">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Current</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.6a - Function: AC Current - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="2696cf3b-a117-412f-80bd-b986d54ff412">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Aac</MeasuredUnit>
+          <Name Metadata="Step Name">4.6b - Measure: AC Current - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="0b3e7e26-0db4-4d0f-8565-5ac6e58b3096">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Current</FunctionAlias>
+          <RangeAlias>10mA-20mA</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.7a - Function: AC Current - 20mA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="9aea6a3e-7c61-415c-807e-ae665d6980d2">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Aac</MeasuredUnit>
+          <Name Metadata="Step Name">4.7b - Measure: AC Current - 20mA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="18757075-b59b-4af8-a70f-10388f14b70c">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Current</FunctionAlias>
+          <RangeAlias>100mA-200mA</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.8a - Function: AC Current - 200mA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="f14d56ce-7333-469b-ad0e-65768da95ee9">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Aac</MeasuredUnit>
+          <Name Metadata="Step Name">4.8b - Measure: AC Current - 200mA</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="27b8d489-979f-48d5-a584-f2f6c8127f01">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC + DC rms Current</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">4.9a - Function: AC + DC rms Current - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="455ea855-c22e-4d93-806c-04ec8d488595">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Aacdc</MeasuredUnit>
+          <Name Metadata="Step Name">4.9b - Measure: AC + DC rms Current - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111105" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">5 - Resistance, Continuity &amp; Diode</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmFunction" Id="ff41c61e-be42-43dc-9643-786cbcca42bc">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance 2W</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Medium</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.1a - Function: Resistance - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="58ff6245-f029-4adc-872c-1940ee5db5de">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>1</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.1b - Measure: Resistance - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="9480b6bf-f763-488e-8a34-d5977b4cca96">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance 2W</FunctionAlias>
+          <RangeAlias>100Ω-200Ω</RangeAlias>
+          <SpeedAlias></SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.2a - Function: Resistance - 200Ohm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="4dffdddc-229b-47b6-a6cf-083f1d4c1d3b">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>1</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.2b - Measure: Resistance - 200Ohm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="6ccdad09-be1e-4b79-8a92-680491d9db4a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance 2W</FunctionAlias>
+          <RangeAlias>1kΩ-2kΩ</RangeAlias>
+          <SpeedAlias></SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.3a - Function: Resistance - 2kOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="a07fd623-236e-43a6-b263-bd713612c236">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>1</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.3b - Measure: Resistance - 2kOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="323dcd7e-c662-4110-ae18-9e12a30454e7">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance 2W</FunctionAlias>
+          <RangeAlias>10kΩ-20kΩ</RangeAlias>
+          <SpeedAlias></SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.4a - Function: Resistance - 20kOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="f0bb2899-445d-40c6-9650-fc5990f415e0">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>1</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.4b - Measure: Resistance - 20kOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="0b45f6b4-3a0d-492f-a73b-e2f90bd93590">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance2W</FunctionAlias>
+          <RangeAlias>100kΩ-200kΩ</RangeAlias>
+          <SpeedAlias></SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.5a - Function: Resistance - 200kOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="2070b92d-96d9-44fa-8440-25fd865f0acb">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>1</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.5b - Measure: Resistance - 200kOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="64fe5310-724c-4d82-bbb5-44259b91857a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance 2W</FunctionAlias>
+          <RangeAlias>1MΩ-2MΩ</RangeAlias>
+          <SpeedAlias></SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.6a - Function: Resistance - 2MOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="d91de404-ec0b-48b6-95d4-cdd48d1a1872">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>10</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.6b - Measure: Resistance - 2MOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="76c6be5f-a005-4b20-8a8c-f63de1cb6f6a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance 2W</FunctionAlias>
+          <RangeAlias>10MΩ-20MΩ</RangeAlias>
+          <SpeedAlias></SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.7a - Function: Resistance - 20MOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="b1949fcc-d874-48a3-b455-79804de7b0eb">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>10</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.7b - Measure: Resistance - 20MOhm</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="7090e3e1-8ff4-4629-845e-6018c5e82efb">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Continuity</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Default</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.8a - Function: Continuity - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="6c337337-701d-4a65-9eb8-aef10d355ec0">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>1</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.8b - Measure: Continuity - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="86f5ab15-74ba-4432-b05a-8c74b7f0ec27">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Diode</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Default</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.9a - Function: Diode - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="30545ea7-f56f-4071-a227-196f5e9f35ef">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">5.9b - Measure: Diode - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="bef1b7bf-5c50-49a0-8e93-af140f7c3d75">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance 2W</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Medium</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.10a - Function: Resistance - 2W</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="c770cb70-b230-4d4b-b438-87bcd506ed03">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>1</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.10b - Measure: Resistance - 2W</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="8814617b-7f68-457e-a13c-0a3fff2fa2fc">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Resistance4W</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">5.11a - Function: Resistance - 4W</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="fc135c68-25ea-4865-ad91-8791584fe6e4">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>0</LowLimit>
+          <HighLimit>50000</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Ohms</MeasuredUnit>
+          <Name Metadata="Step Name">5.11b - Measure: Resistance - 4W</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="90145784-ace9-4577-8df0-5012e9490d78">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>Wire2</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>WIRE2</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">5.11c - WIRE2: Restore 2-wire mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111106" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">6 - Frequency Measurements</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmFunction" Id="c53b54d8-1023-47c8-bf95-ec861c129e1b">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Frequency</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">6.1a - Function: Frequency - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="38257aef-3b1e-490d-8cce-d6643234b25a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Hz</MeasuredUnit>
+          <Name Metadata="Step Name">6.1b - Measure: Frequency - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="a88ef1f0-b3db-4bae-9db3-bf336351650f">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Frequency</FunctionAlias>
+          <RangeAlias>2kHz</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">6.2a - Function: Frequency - 2kHz</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="f1d187f1-c5b8-4089-979f-389551018006">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Hz</MeasuredUnit>
+          <Name Metadata="Step Name">6.2b - Measure: Frequency - 2kHz</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="dc46802e-0157-4de6-a08c-00e82de3b2f3">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Frequency</FunctionAlias>
+          <RangeAlias>20kHz</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">6.3a - Function: Frequency - 20kHz</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="b5e44541-c954-4b67-b6ba-1162b15ab453">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Hz</MeasuredUnit>
+          <Name Metadata="Step Name">6.3b - Measure: Frequency - 20kHz</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="3b8d19c3-fd13-4b24-af2a-a62cf172b7eb">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Frequency</FunctionAlias>
+          <RangeAlias>200kHz</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">6.4a - Function: Frequency - 200kHz</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="5aa2dcf9-441c-4300-a2fd-8b5004ff4451">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Hz</MeasuredUnit>
+          <Name Metadata="Step Name">6.4b - Measure: Frequency - 200kHz</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="6f249ee9-686b-4aad-bf58-04dcf3c7428a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>Frequency</FunctionAlias>
+          <RangeAlias>1000kHz</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">6.5a - Function: Frequency - 1000kHz</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="3e5746e0-67a1-4655-8fa9-3c7b08159513">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Hz</MeasuredUnit>
+          <Name Metadata="Step Name">6.5b - Measure: Frequency - 1000kHz</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111107" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">7 - Math &amp; Modifiers (REL, dB, Hold, Min/Max, Compare)</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmFunction" Id="2200d103-8438-4525-a932-2912946233d1">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>100mV-200mV</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">7.1a - Function: DC Volt - 200mV (REL)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="3eb4e45a-5de3-49eb-8961-1b7da6d59df6">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">7.1b - Measure: DC Volt - Before REL</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="ddabc07a-af0d-4f81-acb7-0ccbd4eeece5">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>RelativeOn</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>REL</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.1c - REL: Enable relative mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="824a8c88-872b-4294-9665-e1c157624a81">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>32</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.1d - MOD? - Verify REL active expect 32</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="c1ac48c0-5112-48f8-818d-d6d1dcd72220">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">7.1e - Measure: DC Volt - REL active</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="934c041b-963e-48e9-ade8-a7d8c69f5e33">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>RelativeBase</QueryAlias>
+          <ScpiQuery>RELSET?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Numeric</MatchMode>
+          <Expected>0.0</Expected>
+          <LowLimit>-0.0005</LowLimit>
+          <HighLimit>0.0005</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.1f - RELSET? - Get stored offset</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="5891c984-923d-4474-8596-0aeb603d244e">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>RelativeOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>RELCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.1g - RELCLR: Disable relative mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="1e285048-70bb-41f6-ae4e-c672f0d75dcb">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Numeric</MatchMode>
+          <Expected>0</Expected>
+          <LowLimit>-1E-05</LowLimit>
+          <HighLimit>1E-05</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.1h - MOD? - Verify REL cleared expect 0</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="8d430d20-2d21-4971-84e6-f50fa36779b4">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>RelativeOn</CommandAlias>
+          <ParamCommandAlias>RelativeSet</ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>0.1</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.1i - RELSET: Set relative offset to 100mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="20df7a36-ee69-416b-bd0d-9ef73ca3618b">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>32</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.1j - MOD? - Verify REL active expect 32</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="5dea0d9b-04c1-4ca9-bc5f-ddd9d5c13632">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>RelativeBase</QueryAlias>
+          <ScpiQuery>RELSET?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Numeric</MatchMode>
+          <Expected>100</Expected>
+          <LowLimit>0.099</LowLimit>
+          <HighLimit>0.101</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.1k - RELSET? - Confirm stored offset 100mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="28564159-886e-439b-a614-594b6d9499d7">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">7.1l - Measure: DC Volt - RELSET 100mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="66dd23ef-ca0f-43a1-ba6e-b45e6713dd91">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>RelativeOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>RELCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.1m - RELCLR: Clear relative mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="640f8d63-e7f5-4e73-92d2-0064fb69fbb0">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">7.2a - Function: AC Volt - Auto (dB)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="8ce0091b-2514-42ca-a5b3-2edfe667a247">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>DbOn</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>DB</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.2b - DB: Enable dB mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="75890148-8b5b-4d7b-bac4-11d21020cd7a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>8</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.2c - MOD? - Verify DB active expect 8</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="fc230388-a123-4974-8b49-73e4473947e3">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-100</LowLimit>
+          <HighLimit>100</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">7.2d - Measure: AC Volt - dB mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="d2ead01a-920e-4b6c-a7f3-453c894f24df">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>DbReference</QueryAlias>
+          <ScpiQuery>DBREF?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>1</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.2e - DBREF? - Get current dB reference</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="871b701b-33ac-4d7c-acd2-e547c70e3043">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>DbReference</ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>10</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.2f - DBREF: Set reference to 600Ohm (value=10)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="bc208245-ff5c-4df2-9884-36d53a54efe5">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>DbReference</QueryAlias>
+          <ScpiQuery>DBREF?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>10</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.2g - DBREF? - Confirm reference = 10</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="afeeae1a-9060-4477-befe-446af7b4d90a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-300</LowLimit>
+          <HighLimit>300</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">7.2h - Measure: AC Volt - dB 600Ohm ref</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="92a585f1-1533-43c2-af06-061e189501dc">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>DbOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>DBCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.2i - DBCLR: Disable dB mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="e1e97965-41dd-4273-a462-d92099fa07f7">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>0</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.2j - MOD? - Verify DB cleared expect 0</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="d2fb3610-4b57-4f04-95cf-691cfb35114c">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Slow</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">7.3a - Function: DC Volt - Auto (HOLD)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="d9c1426e-ef48-48d1-9972-23cba08cfb44">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>HoldOn</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>HOLD</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.3b - HOLD: Enable touch-hold mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="372af0a4-65aa-42aa-8e17-ec13082bbaae">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>4</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.3c - MOD? - Verify HOLD active expect 4</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="bd370748-b238-4090-ad17-1ba5f93ad317">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>HoldThreshold</ParamCommandAlias>
+          <QueryAlias>HoldThreshold</QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>1</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>true</Validate>
+          <ValidationQuery>HOLDTHRESH?</ValidationQuery>
+          <ExpectedResponse>1</ExpectedResponse>
+          <Name Metadata="Step Name">7.3d - HOLDTHRESH 1: Set threshold to 0.01%</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="5bbfeef1-de8e-4f98-9968-8d63c88df187">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>HoldThreshold</ParamCommandAlias>
+          <QueryAlias>HoldThreshold</QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>2</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>true</Validate>
+          <ValidationQuery>HOLDTHRESH?</ValidationQuery>
+          <ExpectedResponse>2</ExpectedResponse>
+          <Name Metadata="Step Name">7.3e - HOLDTHRESH 2: Set threshold to 0.1%</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="cf81d1f2-77fa-49bd-8b84-473f5f2ee4aa">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>HoldThreshold</ParamCommandAlias>
+          <QueryAlias>HoldThreshold</QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>3</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>true</Validate>
+          <ValidationQuery>HOLDTHRESH?</ValidationQuery>
+          <ExpectedResponse>3</ExpectedResponse>
+          <Name Metadata="Step Name">7.3f - HOLDTHRESH 3: Set threshold to 1%</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="2becb78f-3935-4192-9a8b-811f4f276761">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>HoldOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>HOLDCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.3g - HOLDCLR: Disable touch-hold mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="5c154da4-7cd9-44ef-9cc1-12518456be7e">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>0</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.3h - MOD? - Verify HOLD cleared expect 0</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="5e83ba80-9842-4cc4-bb93-e03194ff78a6">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>100mV-200mV</RangeAlias>
+          <SpeedAlias>Medium</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">7.4a - Function: DC Volt - 200mV (MIN/MAX)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="ace817a0-4d51-4097-81de-35c100574401">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>MinOn</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>MIN</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4b - MIN: Enter MIN modifier with current reading</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="a0bac773-825f-4d5d-ab2d-0cc96697b744">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>1</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.4c - MOD? - Verify MIN active expect 1</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="618faf2f-51e1-4ef7-a51e-923fd45514d9">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>MinMaxOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>MMCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4d - MMCLR: Exit Min/Max mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="a0923d37-d709-490f-879a-33880d29b497">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>MaxOn</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>MAX</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4e - MAX: Enter MAX modifier with current reading</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="3005ab0b-a2fb-4ac8-8d9d-8cda13b5c197">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>2</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.4f - MOD? - Verify MAX active expect 2</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="d12947cc-80d9-4b6f-bf04-3a4569ade962">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>MinMaxOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>MMCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4g - MMCLR: Exit Min/Max mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="f48cd705-5af8-4095-9729-ea8bfa5200d2">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>MinSet</ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>-0.05</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4h - MINSET: Set MIN preset to -50mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="3c9683b2-31be-4888-9598-524ddbbb3d15">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>1</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.4i - MOD? - Verify MIN active expect 1</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="5160084d-3cfc-40e1-8821-c90b175b0eb8">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>MinMaxOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>MMCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4j - MMCLR: Exit Min/Max mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="5014c299-2ffc-421f-84f4-e81a8d074230">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>MaxSet</ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>0.05</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4k - MAXSET: Set MAX preset to 50mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="d1f1db54-bc73-420c-8d3f-dc97dbeeb2a9">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>2</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.4l - MOD? - Verify MAX active expect 2</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="d11b8fca-1d3a-456d-bd23-d47aa6295466">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>MinMaxOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>MMCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4m - MMCLR: Exit Min/Max mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="111e72d5-4119-40f5-bc46-32e6ac226c7f">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>MinMaxSet</ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>0.100</ParameterValue>
+          <ParameterValue2>-0.100</ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4n - MNMXSET: Max=100mV Min= -100mV</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="35a47953-8cd3-445f-a63a-0ca847dd149f">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>3</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.4o - MOD? - Verify MIN+MAX active expect 3</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="16fe3439-2404-45e6-bb04-2e992fcb4344">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>MinMaxOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>MMCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.4p - MMCLR: Exit Min/Max mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="19394184-d8c8-4504-9269-de51900c3a6b">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>10V-20V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">7.5a - Function: DC Volt - 20V (Compare)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="f05d3f88-4650-4a95-a6bc-d9957ecefba3">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>CompareHigh</ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>5.0</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.5b - COMPHI: Set high limit to 5.0V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="e0a283ae-d261-479f-bcbc-469a5f93ebef">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias></CommandAlias>
+          <ParamCommandAlias>CompareLow</ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue>-5.0</ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">7.5c - COMPLO: Set low limit to -5.0V</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="5d32801b-85f5-4ca8-98a1-737a7cfddd87">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>CompareOn</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias>CompareResult</QueryAlias>
+          <ScpiCommand>COMP</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>true</Validate>
+          <ValidationQuery>COMP?</ValidationQuery>
+          <ExpectedResponse>PASS</ExpectedResponse>
+          <Name Metadata="Step Name">7.5d - COMP: Enable compare mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="2d192dfd-9ca8-4511-8e79-27c5970ab4b2">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>68</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">7.5e - MOD? - Verify COMP active expect 68</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="5d2cf6e7-aeea-4d43-add2-f17de0e74a97">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">7.5f - Measure: DC Volt - Compare active</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="cc8c667d-6184-44c4-9dfd-c573516a0591">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>CompareOff</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiCommand>COMPCLR</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>true</Validate>
+          <ValidationQuery>MOD?</ValidationQuery>
+          <ExpectedResponse>0</ExpectedResponse>
+          <Name Metadata="Step Name">7.5g - COMPCLR: Disable compare mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111108" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">8 - Format, System Queries &amp; Remote Control</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="ae66155f-58a3-4088-b5ca-4117568507cf">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>FormatUnit</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias>Format</QueryAlias>
+          <ScpiCommand>FORMAT 2</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>true</Validate>
+          <ValidationQuery>FORMAT?</ValidationQuery>
+          <ExpectedResponse>2</ExpectedResponse>
+          <Name Metadata="Step Name">8.1a - FORMAT 2: Reading + unit string</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="2fd06be4-9c9e-499d-85df-1583d2fffdbb">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">8.1b - Measure: DC Volt - Format 2</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="b53026b0-f2ed-45a6-a5bb-446ec4f296f3">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>FormatReading</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias>Format</QueryAlias>
+          <ScpiCommand>FORMAT 1</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>true</Validate>
+          <ValidationQuery>FORMAT?</ValidationQuery>
+          <ExpectedResponse>1</ExpectedResponse>
+          <Name Metadata="Step Name">8.1c - FORMAT 1: Reading only (default)</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="a08a14bc-3b4d-4fa2-8ac2-ae2366851286">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Identification</QueryAlias>
+          <ScpiQuery>*IDN?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>8808</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.2a - *IDN? - Get identification string</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="5b7c4b5a-b93a-4230-9227-3c54aa980a05">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>SerialNumber</QueryAlias>
+          <ScpiQuery>SERIAL?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Numeric</MatchMode>
+          <Expected>515</Expected>
+          <LowLimit>100000</LowLimit>
+          <HighLimit>9999999</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.2b - SERIAL? - Get serial number</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="6276d2b0-a623-42f3-b6c7-75703a027864">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>StatusByte</QueryAlias>
+          <ScpiQuery>*STB?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>16</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.2c - *STB? - Get status byte</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="c06d59ad-297d-43a3-a0ff-acad50e7e2d4">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>EventStatus</QueryAlias>
+          <ScpiQuery>*ESR?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>0</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.2d - *ESR? - Get event status register</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="ded778d4-a4cd-4087-bc30-3d10cc9db43c">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>ServiceRequestMask</QueryAlias>
+          <ScpiQuery>*SRE?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>0</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.2e - *SRE? - Get service request enable</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="f810727f-5baf-48c3-81a5-a73fabcd6ba7">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>EventStatusMask</QueryAlias>
+          <ScpiQuery>*ESE?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>0</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.2f - *ESE? - Get event status enable</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="3181920f-80cd-4e21-8e11-125018e9d0a6">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>OperationComplete</QueryAlias>
+          <ScpiQuery>*OPC?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>1</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.2g - *OPC? - Query operation complete expect 1</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="fb7839f0-19de-40a5-9833-935132449436">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>ManualRange</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>FIXED</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">8.3a - FIXED: Set Meter in Manual Range</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="8b9b107e-7a85-4fc1-ab37-f0e37608d2f8">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>AutorangeState</QueryAlias>
+          <ScpiQuery>AUTO?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>0</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.3b - AUTO? - Get auto range state</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="181d5990-ad23-42ac-9c34-14529f7d2283">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Format</QueryAlias>
+          <ScpiQuery>FORMAT?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>1</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.3c - FORMAT? - Get output format</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="dd07a740-017f-4908-87de-d27674f6f6d9">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>Modifier</QueryAlias>
+          <ScpiQuery>MOD?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>0</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.3d - MOD? - Get active modifier</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="8dd09ee4-45cd-4d3b-836d-529aca80a70e">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>DbReference</QueryAlias>
+          <ScpiQuery>DBREF?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>10</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.3e - DBREF? - Get dB reference</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectQuery" Id="b971de34-6857-4545-b458-ec321aae86b9">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <QueryAlias>HoldThreshold</QueryAlias>
+          <ScpiQuery>HOLDTHRESH?</ScpiQuery>
+          <CheckResponse>true</CheckResponse>
+          <MatchMode>Substring</MatchMode>
+          <Expected>3</Expected>
+          <LowLimit>-1E-06</LowLimit>
+          <HighLimit>1E-06</HighLimit>
+          <ExpectedNumber />
+          <Tolerance />
+          <Name Metadata="Step Name">8.3f - HOLDTHRESH? - Get hold threshold</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="c5cc9a62-ac3e-4829-b35b-8bee7566dbc5">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>Remote</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>REMS</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">8.4a - REMS: Enter remote mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="e9f5fbdc-0c75-488b-b966-47cfdd282dc4">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>RemoteLockout</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>RWLS</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">8.4b - RWLS: Enter remote with lockout</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="3770d388-0a1e-4ce2-8a20-0d9897eaa287">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>Local</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>LOCS</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">8.4c - LOCS: Return to local mode</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111109" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">9 - Dual Display Measurements</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmFunction" Id="7e082a3c-19d5-4deb-9c2f-bce011d495f9">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.1a - Function: DC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="34c57e48-79e7-460d-8e47-54ef27e588b4">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.1b - Function2: DC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="7cf16104-9a8d-4ee5-a3d7-bd781c2c7233">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">9.1c - Measure: Primary DC Volt + DC Volt</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="2eff8c72-493b-47a1-8188-cf9374a6cff2">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">9.1d - Measure2: Secondary DC Volt</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="c86e6320-7701-4903-be07-777dcd4f6e33">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.2a - Function: DC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="c95c420a-7201-4945-ad5e-5873e0ad4dff">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.2b - Function2: AC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="319b94f3-7a5d-42d9-8fb6-7b78c6f03bc3">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">9.2c - Measure: Primary DC Volt + AC Volt</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="862cc4c5-0f57-497e-92b3-9ae68860c76d">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">9.2d - Measure2: Secondary AC Volt</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="c532f3d1-b96e-4188-bac2-fbd8575de079">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.3a - Function: DC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="6a633ca2-9142-469c-a93f-d041e6745ede">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <FunctionAlias>DC Current</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.3b - Function2: DC Current - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="3b1cf3f6-5d32-4b02-a1d3-bb43e0a3340a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">9.3c - Measure: Primary DC Volt + DC Current</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="5e29d15b-eca1-4dd0-b3f2-1a84321e7750">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Adc</MeasuredUnit>
+          <Name Metadata="Step Name">9.3d - Measure2: Secondary DC Current</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="93a9b9d5-5ab0-4e3f-bd9e-8c6d0d7d8208">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>DC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.4a - Function: DC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="da6ef0d5-70f2-4271-9950-708cc9b976c1">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <FunctionAlias>AC Current</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.4b - Function2: AC Current - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="83fad69a-f6a1-45b0-a3e7-c8f75af880d4">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vdc</MeasuredUnit>
+          <Name Metadata="Step Name">9.4c - Measure: Primary DC Volt + AC Current</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="023cd7c6-8774-4267-9c68-64a42583594b">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Aac</MeasuredUnit>
+          <Name Metadata="Step Name">9.4d - Measure2: Secondary AC Current</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="08617508-94ce-4216-8b76-473c6cace1df">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <FunctionAlias>AC Volt</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.5a - Function: AC Volt - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="8db2b909-3f3b-412b-843f-27696038b46a">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <FunctionAlias>Frequency</FunctionAlias>
+          <RangeAlias>Auto</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
+          <Name Metadata="Step Name">9.5b - Function2: Frequency - Auto</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="d10e1084-2fa0-42ca-a5a6-76e9b226bee9">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Vac</MeasuredUnit>
+          <Name Metadata="Step Name">9.5c - Measure: Primary AC Volt + Frequency</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmMeasure" Id="0612f682-abb0-461a-a6f2-33dd3f3cfbbf">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Secondary</TargetDisplay>
+          <LowLimit>-0.2</LowLimit>
+          <HighLimit>0.2</HighLimit>
+          <MeasuredValue>0</MeasuredValue>
+          <MeasuredUnit>Hz</MeasuredUnit>
+          <Name Metadata="Step Name">9.5d - Measure2: Secondary Frequency</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111110" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">10 - Cleanup</Name>
+      <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="334df437-d25d-40c2-8f54-9a1eb21ddcaf">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>DisableSecondary</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>CLR2</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">10.1 - CLR2: Turn off secondary display</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="ccb3226b-85f2-42fa-a716-235b729c1a85">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand>*RST</ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">10.2 - DMM Reset</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+  </Package.Dependencies>
+</TestPlan>

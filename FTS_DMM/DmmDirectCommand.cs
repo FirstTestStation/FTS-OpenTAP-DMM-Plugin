@@ -4,57 +4,88 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
-using System.Reflection.Metadata;
+using System.Xml.Serialization;
 
 namespace FTS_DMM
 {
-    [Display("DMM Command", Group: "FTS_DMM", Description: "Sends a SCPI command to the DMM. Select from predefined list or enter a custom command.")]
+    [Display("DMM Command", Group: "FTS_DMM", Description: "Sends a SCPI command to the DMM. Select from the predefined list of the DMM (stored as a DMM-independent alias in the TapPlan) or enter a custom command.")]
     public class DmmDirectCommand : BaseTestStep
     {
         [Display("DMM", Group: "Resources", Order: 1.1, Description: "The DMM instrument to communicate with.")]
         public GenericDmm Dmm { get; set; }
 
+        // ── Stored in the TapPlan: DMM-independent ALIASES (hidden) ───────────
+        [Browsable(false)] public string CommandAlias { get; set; } = "";
+        [Browsable(false)] public string ParamCommandAlias { get; set; } = "";
+        [Browsable(false)] public string QueryAlias { get; set; } = "";
+
+        private DmmDefinition Definition => DmmScpiRepository.GetDefinition(Dmm?.Model);
+
         // ── SECTION: Fixed command (no parameter) ────────────────────────────
 
         [Display("Command", Group: "Command", Order: 2.1,
-            Description: "Select a predefined command from the instrument definition.")]
+            Description: "Select a predefined command of the selected DMM.")]
         [AvailableValues(nameof(AvailableCommands))]
+        [Browsable(true)] // XmlIgnore hides a setting from the editor unless Browsable(true) is explicit
+        [XmlIgnore]
         public string SelectedCommand
         {
-            get => _selectedCommand;
-            set { _selectedCommand = value; SyncScpiFromSelection(); }
+            get
+            {
+                var c = DmmScpiRepository.FindCommand(Definition, CommandAlias);
+                return c != null ? DmmScpiRepository.CommandLabel(c) : CommandAlias;
+            }
+            set => CommandAlias = DmmScpiRepository.ToAlias(Definition?.Commands, DmmScpiRepository.CommandLabel, c => c.Alias, value);
         }
-        private string _selectedCommand = "";
 
-        // Auto-filled from predefined selection, or enter a custom SCPI command
-        [Display("SCPI Command", Group: "Command", Order: 2.2,
-            Description: "The SCPI command to send. Auto-filled from predefined selection, or enter a custom command.")]
+        [Display("Custom SCPI Command", Group: "Command", Order: 2.2,
+            Description: "Raw SCPI sent as-is (NOT portable between DMMs). Used only when no predefined command is selected.")]
+        [EnabledIf(nameof(NoAliasSelected), true)]
         public string ScpiCommand { get; set; } = "";
+
+        [Display("Actual SCPI", Group: "Command", Order: 2.3,
+            Description: "SCPI that will really be sent to the selected DMM (read-only).")]
+        [Browsable(true)] // XmlIgnore hides a setting from the editor unless Browsable(true) is explicit
+        [XmlIgnore]
+        public string ActualScpi
+        {
+            get
+            {
+                if (Dmm == null) return "";
+                return ResolveCommand(out string cmd, out string error) ? cmd : error;
+            }
+        }
 
         // ── SECTION: Parameterized command ───────────────────────────────────
 
         [Display("Command w/ Parameter", Group: "Command w/ Parameter", Order: 3.1,
             Description: "Select a parameterized command — a Value field will appear below.")]
         [AvailableValues(nameof(AvailableParamCommands))]
+        [Browsable(true)] // XmlIgnore hides a setting from the editor unless Browsable(true) is explicit
+        [XmlIgnore]
         public string SelectedParamCommand
         {
-            get => _selectedParamCommand;
-            set { _selectedParamCommand = value; SyncParamCommandFromSelection(); }
+            get
+            {
+                var c = DmmScpiRepository.FindParamCommand(Definition, ParamCommandAlias);
+                return c != null ? DmmScpiRepository.ParamCommandLabel(c) : ParamCommandAlias;
+            }
+            set => ParamCommandAlias = DmmScpiRepository.ToAlias(Definition?.CommandsWithParam, DmmScpiRepository.ParamCommandLabel, c => c.Alias, value);
         }
-        private string _selectedParamCommand = "";
 
-        // Template shown read-only so user can see the {Value1}/{Value2} placeholders
+        // Read-only: resolved from the DMM definition, never stored in the TapPlan
         [Display("SCPI Template", Group: "Command w/ Parameter", Order: 3.2,
-            Description: "SCPI template auto-filled from selection. Placeholders replaced by values below.")]
-        public string ScpiParamTemplate { get; set; } = "";
+            Description: "SCPI template of the selected DMM (read-only). Placeholders are replaced by the values below.")]
+        [Browsable(true)] // XmlIgnore hides a setting from the editor unless Browsable(true) is explicit
+        [XmlIgnore]
+        public string ScpiParamTemplate =>
+            DmmScpiRepository.FindParamCommand(Definition, ParamCommandAlias)?.Scpi ?? "";
 
-        // First parameter — visible when a parameterized command is selected
         [EnabledIf(nameof(HasParamCommand), true, HideIfDisabled = true)]
         [Display("Parameter Value", Group: "Command w/ Parameter", Order: 3.3,
             Description: "Value substituted into {Value} or {Value1} placeholder.")]
         public string ParameterValue { get; set; } = "";
 
-        // Second parameter — visible only for two-parameter commands (e.g. MNMXSET)
         [EnabledIf(nameof(HasTwoParams), true, HideIfDisabled = true)]
         [Display("Parameter Value 2", Group: "Command w/ Parameter", Order: 3.4,
             Description: "Value substituted into {Value2} placeholder (e.g. Min Value for MNMXSET).")]
@@ -68,18 +99,23 @@ namespace FTS_DMM
 
         [EnabledIf(nameof(Validate), true)]
         [Display("Predefined Query", Group: "Validation", Order: 4.2,
-            Description: "Select a predefined query from the instrument definition.")]
+            Description: "Select a predefined query of the selected DMM. Only its alias is saved in the TapPlan.")]
         [AvailableValues(nameof(AvailableQueries))]
+        [Browsable(true)] // XmlIgnore hides a setting from the editor unless Browsable(true) is explicit
+        [XmlIgnore]
         public string SelectedQuery
         {
-            get => _selectedQuery;
-            set { _selectedQuery = value; SyncQueryFromSelection(); }
+            get
+            {
+                var q = DmmScpiRepository.FindQuery(Definition, QueryAlias);
+                return q != null ? DmmScpiRepository.QueryLabel(q) : QueryAlias;
+            }
+            set => QueryAlias = DmmScpiRepository.ToAlias(Definition?.Queries, DmmScpiRepository.QueryLabel, q => q.Alias, value);
         }
-        private string _selectedQuery = "";
 
-        [EnabledIf(nameof(Validate), true)]
-        [Display("Validation Query", Group: "Validation", Order: 4.3,
-            Description: "Query to verify state. Auto-filled from predefined selection, or enter a custom query.")]
+        [EnabledIf(nameof(CanEditCustomQuery), true)]
+        [Display("Custom Validation Query", Group: "Validation", Order: 4.3,
+            Description: "Raw SCPI query (NOT portable between DMMs). Used only when no predefined query is selected.")]
         public string ValidationQuery { get; set; } = "";
 
         [EnabledIf(nameof(Validate), true)]
@@ -87,7 +123,7 @@ namespace FTS_DMM
             Description: "Expected string from the validation query.")]
         public string ExpectedResponse { get; set; } = "";
 
-        // ── Available value lists ─────────────────────────────────────────────
+        // ── Available value lists (labels of the selected DMM) ───────────────
 
         [Browsable(false)]
         public IEnumerable<string> AvailableCommands
@@ -95,10 +131,9 @@ namespace FTS_DMM
             get
             {
                 var list = new List<string> { "" };
-                var cmds = DmmScpiRepository.GetDefinition(Dmm?.Model)?.Commands;
-                if (cmds != null)
-                    list.AddRange(cmds.Select(c => $"{c.Scpi} — {c.Description}"));
-                return list;
+                var cmds = Definition?.Commands;
+                if (cmds != null) list.AddRange(cmds.Select(DmmScpiRepository.CommandLabel));
+                return list.Distinct();
             }
         }
 
@@ -108,10 +143,9 @@ namespace FTS_DMM
             get
             {
                 var list = new List<string> { "" };
-                var cmds = DmmScpiRepository.GetDefinition(Dmm?.Model)?.CommandsWithParam;
-                if (cmds != null)
-                    list.AddRange(cmds.Select(c => $"{c.Name} — {c.Description}"));
-                return list;
+                var cmds = Definition?.CommandsWithParam;
+                if (cmds != null) list.AddRange(cmds.Select(DmmScpiRepository.ParamCommandLabel));
+                return list.Distinct();
             }
         }
 
@@ -121,18 +155,24 @@ namespace FTS_DMM
             get
             {
                 var list = new List<string> { "" };
-                var queries = DmmScpiRepository.GetDefinition(Dmm?.Model)?.Queries;
-                if (queries != null)
-                    list.AddRange(queries.Select(q => $"{q.Scpi} — {q.Description}"));
-                return list;
+                var queries = Definition?.Queries;
+                if (queries != null) list.AddRange(queries.Select(DmmScpiRepository.QueryLabel));
+                return list.Distinct();
             }
         }
 
-        // True when a parameterized command template is loaded
+        [Browsable(false)]
+        public bool NoAliasSelected =>
+            string.IsNullOrWhiteSpace(CommandAlias) && string.IsNullOrWhiteSpace(ParamCommandAlias);
+
+        [Browsable(false)]
+        public bool CanEditCustomQuery => Validate && string.IsNullOrWhiteSpace(QueryAlias);
+
+        // True when a parameterized command is selected
         [Browsable(false)]
         public bool HasParamCommand => !string.IsNullOrWhiteSpace(ScpiParamTemplate);
 
-        // True when the loaded template requires two parameters (contains {Value2})
+        // True when the selected template requires two parameters (contains {Value2})
         [Browsable(false)]
         public bool HasTwoParams => HasParamCommand && ScpiParamTemplate.Contains("{Value2}");
 
@@ -143,12 +183,25 @@ namespace FTS_DMM
             {
                 if (Dmm == null) throw new ArgumentNullException("Dmm");
 
-                // Resolve which command to send — parameterized takes priority over fixed
-                string commandToSend = ResolveCommand();
+                // Resolve everything BEFORE sending, so an incompatible TapPlan sends nothing.
+                if (!ResolveCommand(out string commandToSend, out string error))
+                {
+                    Log.Error(error);
+                    UpgradeVerdict(Verdict.Fail);
+                    return;
+                }
 
                 if (string.IsNullOrWhiteSpace(commandToSend))
                 {
                     Log.Warning("No command specified — step skipped.");
+                    UpgradeVerdict(Verdict.Fail);
+                    return;
+                }
+
+                string validationQuery = "";
+                if (Validate && !ResolveQuery(out validationQuery, out error))
+                {
+                    Log.Error(error);
                     UpgradeVerdict(Verdict.Fail);
                     return;
                 }
@@ -161,17 +214,21 @@ namespace FTS_DMM
                     Dmm.ExecuteCommand(commandToSend, expectQuery: false);
 
                     // Send validation query and compare response
-                    string actual = (Dmm.ExecuteCommand(ValidationQuery, expectQuery: true) ?? "").Trim();
+                    string actual = (Dmm.ExecuteCommand(validationQuery, expectQuery: true) ?? "").Trim();
                     bool isMatch = actual.Equals(ExpectedResponse.Trim(), StringComparison.OrdinalIgnoreCase);
                     Verdict verdict = isMatch ? Verdict.Pass : Verdict.Fail;
                     UpgradeVerdict(verdict);
 
                     if (isMatch)
-                        Log.Info($"VERDICT PASS: {ValidationQuery} returned '{actual}' (expected '{ExpectedResponse}')");
+                        Log.Info($"VERDICT PASS: {validationQuery} returned '{actual}' (expected '{ExpectedResponse}')");
                     else
-                        Log.Error($"VERDICT FAIL: {ValidationQuery} returned '{actual}' (expected '{ExpectedResponse}')");
+                        Log.Error($"VERDICT FAIL: {validationQuery} returned '{actual}' (expected '{ExpectedResponse}')");
 
-                    PublishString(commandToSend, actual, ExpectedResponse, ExpectedResponse, "strcmp", verdict);
+                    // Alias in the result file so results are identical whatever the DMM
+                    string resultName = !string.IsNullOrWhiteSpace(ParamCommandAlias) ? ParamCommandAlias
+                                      : !string.IsNullOrWhiteSpace(CommandAlias) ? CommandAlias
+                                      : commandToSend;
+                    PublishString(resultName, actual, ExpectedResponse, ExpectedResponse, "strcmp", verdict);
                 }
                 else
                 {
@@ -188,74 +245,59 @@ namespace FTS_DMM
             }
         }
 
-
         // ── Private helpers ──────────────────────────────────────────────────
 
-        // Resolve final SCPI string — parameterized command takes priority
-        private string ResolveCommand()
+        // Parameterized alias > fixed alias > custom SCPI
+        private bool ResolveCommand(out string command, out string error)
         {
-            if (!string.IsNullOrWhiteSpace(ScpiParamTemplate))
+            command = ""; error = null;
+
+            if (!string.IsNullOrWhiteSpace(ParamCommandAlias))
             {
-                string resolved = ScpiParamTemplate
-                    .Replace("{Value1}", ParameterValue?.Trim() ?? "")  // two-param form
+                var pc = DmmScpiRepository.FindParamCommand(Definition, ParamCommandAlias);
+                if (pc == null)
+                {
+                    error = $"Command alias '{ParamCommandAlias}' is not available on {Dmm?.Model}.";
+                    return false;
+                }
+                command = pc.Scpi
+                    .Replace("{Value1}", ParameterValue?.Trim() ?? "")   // two-param form
                     .Replace("{Value2}", ParameterValue2?.Trim() ?? "")  // second param
-                    .Replace("{Value}", ParameterValue?.Trim() ?? ""); // single-param form
-                return resolved;
+                    .Replace("{Value}", ParameterValue?.Trim() ?? "")    // single-param form
+                    .Trim();
+                return true;
             }
-            return ScpiCommand?.Trim() ?? "";
-        }
 
-        // Always overwrites ScpiCommand when a predefined selection changes
-        private void SyncScpiFromSelection()
-        {
-            if (string.IsNullOrWhiteSpace(SelectedCommand)) return;
-            var def = DmmScpiRepository.GetDefinition(Dmm?.Model);
-            if (def?.Commands == null) return;
-
-            string scpi = SelectedCommand.Contains(" — ")
-                ? SelectedCommand.Split(new[] { " — " }, StringSplitOptions.None)[0].Trim()
-                : SelectedCommand.Trim();
-
-            var match = def.Commands.FirstOrDefault(c => c.Scpi == scpi);
-            if (match != null)
-                ScpiCommand = match.Scpi;
-        }
-
-        // Always overwrites ScpiParamTemplate when a parameterized selection changes
-        private void SyncParamCommandFromSelection()
-        {
-            if (string.IsNullOrWhiteSpace(SelectedParamCommand))
+            if (!string.IsNullOrWhiteSpace(CommandAlias))
             {
-                ScpiParamTemplate = "";
-                return;
+                var c = DmmScpiRepository.FindCommand(Definition, CommandAlias);
+                if (c == null)
+                {
+                    error = $"Command alias '{CommandAlias}' is not available on {Dmm?.Model}.";
+                    return false;
+                }
+                command = c.Scpi?.Trim() ?? "";
+                return true;
             }
 
-            var def = DmmScpiRepository.GetDefinition(Dmm?.Model);
-            if (def?.CommandsWithParam == null) return;
-
-            string name = SelectedParamCommand.Contains(" — ")
-                ? SelectedParamCommand.Split(new[] { " — " }, StringSplitOptions.None)[0].Trim()
-                : SelectedParamCommand.Trim();
-
-            var match = def.CommandsWithParam.FirstOrDefault(c => c.Name == name);
-            if (match != null)
-                ScpiParamTemplate = match.Scpi; // e.g. "RELSET {Value}"
+            command = ScpiCommand?.Trim() ?? "";
+            return true;
         }
 
-        // Always overwrites ValidationQuery when a predefined query selection changes
-        private void SyncQueryFromSelection()
+        // Query alias > custom query
+        private bool ResolveQuery(out string query, out string error)
         {
-            if (string.IsNullOrWhiteSpace(SelectedQuery)) return;
-            var def = DmmScpiRepository.GetDefinition(Dmm?.Model);
-            if (def?.Queries == null) return;
+            query = ValidationQuery?.Trim() ?? ""; error = null;
+            if (string.IsNullOrWhiteSpace(QueryAlias)) return true;
 
-            string scpi = SelectedQuery.Contains(" — ")
-                ? SelectedQuery.Split(new[] { " — " }, StringSplitOptions.None)[0].Trim()
-                : SelectedQuery.Trim();
-
-            var match = def.Queries.FirstOrDefault(q => q.Scpi == scpi);
-            if (match != null)
-                ValidationQuery = match.Scpi;
+            var q = DmmScpiRepository.FindQuery(Definition, QueryAlias);
+            if (q == null)
+            {
+                error = $"Query alias '{QueryAlias}' is not available on {Dmm?.Model}.";
+                return false;
+            }
+            query = q.Scpi?.Trim() ?? "";
+            return true;
         }
     }
 }

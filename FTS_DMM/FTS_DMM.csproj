@@ -27,6 +27,10 @@
       <Content Include="Validation\*.TapPlan">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
+      <Content Include="Validation\*.TapSettings">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Content>
+      
     </ItemGroup>
 
     <!-- Pour tap package create : copie aussi dans Packages/FTS_DMM/ -->
@@ -35,13 +39,17 @@
         <DmmModelFiles Include="$(OutDir)DmmModels\*.xml" />
         <ValidationFiles Include="$(OutDir)Validation\*.TapPlan" />
         <ValidationFiles Include="$(OutDir)Validation\*.TapSettings" />
+        <!-- Hardware validation logs, taken straight from the project folder -->
+        <ValidationLogFiles Include="$(MSBuildProjectDirectory)\Validation\Logs\*.txt" />
       </ItemGroup>
 
       <MakeDir Directories="$(OutDir)Packages\FTS_DMM\DmmModels" />
       <MakeDir Directories="$(OutDir)Packages\FTS_DMM\Validation" />
+      <MakeDir Directories="$(OutDir)Packages\FTS_DMM\Validation\Logs" />
 
       <Copy SourceFiles="@(DmmModelFiles)" DestinationFolder="$(OutDir)Packages\FTS_DMM\DmmModels\" />
       <Copy SourceFiles="@(ValidationFiles)" DestinationFolder="$(OutDir)Packages\FTS_DMM\Validation\" />
+      <Copy SourceFiles="@(ValidationLogFiles)" DestinationFolder="$(OutDir)Packages\FTS_DMM\Validation\Logs\" />
     </Target>
     <ItemGroup>
       <PackageReference Include="OpenTAP" Version="9.32.3" />
@@ -61,7 +69,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Update="Validation\Keysight_34401A_Validation.TapPlan">
+    <Content Update="Validation\Keysight_34401A_Validation_[Simulated].TapPlan">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

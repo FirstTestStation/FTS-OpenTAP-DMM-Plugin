@@ -2,6 +2,13 @@
 <DmmModels>
 
   <Dmm Model="Fluke_8808A" IsDualDisplay="true">
+  <!--
+    Alias = standard name used in the OpenTAP TapPlan (DMM-independent).
+    Name   = label of the instrument-specific entry (display only).
+    The TestStep stores the Alias; each DMM XML maps it to its own SCPI.
+    For ranges, the Alias pairs the equivalent ranges as KeysightRange-FlukeRange (e.g. 10V-20V);
+    a range identical on both DMMs keeps one value (e.g. 1000V); a range with no equivalent keeps its own name.
+  -->
 
     <CommunicationSettings>
       <SuccessPrompt>=></SuccessPrompt>
@@ -11,17 +18,17 @@
     </CommunicationSettings>
 
     <GlobalSpeeds>
-      <Speed Name=""       ScpiValue="" />
-      <Speed Name="Fast"   ScpiValue="F" />
-      <Speed Name="Medium" ScpiValue="M" />
-      <Speed Name="Slow"   ScpiValue="S" />
+      <Speed Name="" Alias=""       ScpiValue="" />
+      <Speed Name="Fast" Alias="Fast"   ScpiValue="F" />
+      <Speed Name="Medium" Alias="Medium" ScpiValue="M" />
+      <Speed Name="Slow" Alias="Slow"   ScpiValue="S" />
     </GlobalSpeeds>
 
     <TriggerSettings>
-      <Source Name=""               Command=""          ScpiValue="" />
-      <Source Name="Internal"       Command="TRIGGER 1" ScpiValue="1" />
-      <Source Name="Bus (use *TRG)" Command="TRIGGER 2" ScpiValue="2" />
-      <Source Name="External Rear"  Command="TRIGGER 4" ScpiValue="4" />
+      <Source Name="" Alias=""               Command=""          ScpiValue="" />
+      <Source Name="Internal" Alias="Internal"       Command="TRIGGER 1" ScpiValue="1" />
+      <Source Name="Bus (use *TRG)" Alias="Bus" Command="TRIGGER 2" ScpiValue="2" />
+      <Source Name="External Rear" Alias="External"  Command="TRIGGER 4" ScpiValue="4" />
     </TriggerSettings>
 
     <TriggerSequence Name="Internal">
@@ -56,64 +63,64 @@
       <!-- Add any additional SCPI commands here that are not already handled by DmmFunction or DmmMeasure -->
 
       <!-- Remote / Local control (Table 4-17) -->
-      <Command Name="REMS"      Scpi="REMS"      Description="Enter remote mode — disables front panel controls" />
-      <Command Name="RWLS"      Scpi="RWLS"      Description="Enter remote with lockout — front panel fully locked" />
-      <Command Name="LOCS"      Scpi="LOCS"      Description="Return to local mode — re-enables front panel" />
-      <Command Name="LWLS"      Scpi="LWLS"      Description="Local with lockout — locks front panel on next remote transition" />
+      <Command Name="REMS" Alias="Remote"      Scpi="REMS"      Description="Enter remote mode — disables front panel controls" />
+      <Command Name="RWLS" Alias="RemoteLockout"      Scpi="RWLS"      Description="Enter remote with lockout — front panel fully locked" />
+      <Command Name="LOCS" Alias="Local"      Scpi="LOCS"      Description="Return to local mode — re-enables front panel" />
+      <Command Name="LWLS" Alias="LocalLockout"      Scpi="LWLS"      Description="Local with lockout — locks front panel on next remote transition" />
 
       <!-- Display control (Table 4-15) -->
-      <Command Name="CLR2"      Scpi="CLR2"      Description="Turn off secondary display" />
+      <Command Name="CLR2" Alias="DisableSecondary"      Scpi="CLR2"      Description="Turn off secondary display" />
 
       <!-- 2-wire / 4-wire resistance mode (Table 4-9) -->
-      <Command Name="WIRE2"     Scpi="WIRE2"     Description="Select 2-wire resistance measurement mode" />
-      <Command Name="WIRE4"     Scpi="WIRE4"     Description="Select 4-wire resistance measurement mode (eliminates lead resistance)" />
+      <Command Name="WIRE2" Alias="Wire2"     Scpi="WIRE2"     Description="Select 2-wire resistance measurement mode" />
+      <Command Name="WIRE4" Alias="Wire4"     Scpi="WIRE4"     Description="Select 4-wire resistance measurement mode (eliminates lead resistance)" />
 
       <!-- Relative mode (Table 4-10) -->
-      <Command Name="REL"       Scpi="REL"       Description="Enable relative mode — stores current reading as offset" />
-      <Command Name="RELCLR"    Scpi="RELCLR"      Description="Disable relative mode" />
+      <Command Name="REL" Alias="RelativeOn"       Scpi="REL"       Description="Enable relative mode — stores current reading as offset" />
+      <Command Name="RELCLR" Alias="RelativeOff"    Scpi="RELCLR"      Description="Disable relative mode" />
 
       <!-- dB / dBm mode (Table 4-10) -->
-      <Command Name="DB"        Scpi="DB"        Description="Enable dB mode — displays reading in decibels relative to reference" />
-      <Command Name="DBCLR"     Scpi="DBCLR"     Description="Disable dB mode" />
+      <Command Name="DB" Alias="DbOn"        Scpi="DB"        Description="Enable dB mode — displays reading in decibels relative to reference" />
+      <Command Name="DBCLR" Alias="DbOff"     Scpi="DBCLR"     Description="Disable dB mode" />
 
 
       <!-- Touch-hold / Remote hold (Table 4-10) -->
-      <Command Name="HOLD"   Scpi="HOLD"        Description="Meter enters Touch Hold function." />
-      <Command Name="HOLDCLR"   Scpi="HOLDCLR"  Description="Meter exits Touch Hold and restores display to normal operation, but does not exit the compare function." />
+      <Command Name="HOLD" Alias="HoldOn"   Scpi="HOLD"        Description="Meter enters Touch Hold function." />
+      <Command Name="HOLDCLR" Alias="HoldOff"   Scpi="HOLDCLR"  Description="Meter exits Touch Hold and restores display to normal operation, but does not exit the compare function." />
 
       <!-- Min / Max mode (Table 4-10) -->
-      <Command Name="MIN"       Scpi="MIN"       Description="Meter enters MIN modifier with present reading as minimum value." />
-      <Command Name="MAX"      Scpi="MAX"        Description="Meter enters MAX modifier with present reading as maximum value." />
-      <Command Name="MMCLR"    Scpi="MMCLR"      Description="Meter exits the MN MX modifier." />
+      <Command Name="MIN" Alias="MinOn"       Scpi="MIN"       Description="Meter enters MIN modifier with present reading as minimum value." />
+      <Command Name="MAX" Alias="MaxOn"      Scpi="MAX"        Description="Meter enters MAX modifier with present reading as maximum value." />
+      <Command Name="MMCLR" Alias="MinMaxOff"    Scpi="MMCLR"      Description="Meter exits the MN MX modifier." />
 
       <!-- Compare / limits (Table 4-13) -->
-      <Command Name="COMP"      Scpi="COMP"      Description="Enable compare mode — tests reading against HI/LO limits" />
-      <Command Name="COMPCLR"     Scpi="COMPCLR"     Description="Disable compare mode" />
+      <Command Name="COMP" Alias="CompareOn"      Scpi="COMP"      Description="Enable compare mode — tests reading against HI/LO limits" />
+      <Command Name="COMPCLR" Alias="CompareOff"     Scpi="COMPCLR"     Description="Disable compare mode" />
 
       <!-- Output format (Table 4-15) -->
-      <Command Name="FORMAT 1"  Scpi="FORMAT 1"  Description="Set output format 1 — reading only, no units (default)" />
-      <Command Name="FORMAT 2"  Scpi="FORMAT 2"  Description="Set output format 2 — reading with unit string appended" />
+      <Command Name="FORMAT 1" Alias="FormatReading"  Scpi="FORMAT 1"  Description="Set output format 1 — reading only, no units (default)" />
+      <Command Name="FORMAT 2" Alias="FormatUnit"  Scpi="FORMAT 2"  Description="Set output format 2 — reading with unit string appended" />
 
       <!-- IEEE 488 common commands (Table 4-8) -->
-      <Command Name="*RST"      Scpi="*RST"      Description="Reset instrument to factory defaults" />
-      <Command Name="*CLS"      Scpi="*CLS"      Description="Clear status registers (ESR, STB)" />
-      <Command Name="*TRG"      Scpi="*TRG"      Description="Send software trigger (used in Bus trigger mode)" />
+      <Command Name="*RST" Alias="Reset"      Scpi="*RST"      Description="Reset instrument to factory defaults" />
+      <Command Name="*CLS" Alias="ClearStatus"      Scpi="*CLS"      Description="Clear status registers (ESR, STB)" />
+      <Command Name="*TRG" Alias="SoftwareTrigger"      Scpi="*TRG"      Description="Send software trigger (used in Bus trigger mode)" />
 
-      <Command Name="FIXED"      Scpi="FIXED"    Description="Meter exits autoranging on the primary display and enters manual ranging." />
+      <Command Name="FIXED" Alias="ManualRange"      Scpi="FIXED"    Description="Meter exits autoranging on the primary display and enters manual ranging." />
       
     </Commands>
 
     <CommandsWithParam>
-      <Command Name="RELSET"   Scpi="RELSET {Value}"   Description="Set relative offset — enters REL mode with specified base value" />
-      <Command Name="MINSET"       Scpi="MINSET {Value}"       Description="Meter enters MIN modifier with numeric value as the minimum value." />
-      <Command Name="MAXSET"       Scpi="MAXSET {Value}"       Description="Meter enters MAX modifier with numeric value as the maximum value." />
-      <Command Name="MNMXSET"       Scpi="MNMXSET {Value1},{Value2} "  Description="Meter enters MIN MAX modifier with value1 as the maximum value and value2 as the minimum value." />
-      <Command Name="HOLDTHRESH"       Scpi="HOLDTHRESH {Value}"       Description="threshold must be 1, 2, 3, or 4 (0.01%, 0.1%, 1% or 10%, respectively)" />
-      <Command Name="DBREF"       Scpi="DBREF {Value}"       Description="Set dB reference impedance to a value between 1=2Ohm and 21=8000 Ohm." /> 
-      <Command Name="COMPHI"       Scpi="COMPHI {Value}"       Description="Set compare high limit value" />
-      <Command Name="COMPLO"       Scpi="COMPLO {Value}"       Description="Set compare low limit value" />
-      <Command Name="SAVE"         Scpi="SAVE {Value}"       Description="Saves the current running working into position, where position is 1 through 6." />
-      <Command Name="CALL"         Scpi="CALL {Value}"       Description="Recalls the working status from position, where position is 1 through 6." />
+      <Command Name="RELSET" Alias="RelativeSet"   Scpi="RELSET {Value}"   Description="Set relative offset — enters REL mode with specified base value" />
+      <Command Name="MINSET" Alias="MinSet"       Scpi="MINSET {Value}"       Description="Meter enters MIN modifier with numeric value as the minimum value." />
+      <Command Name="MAXSET" Alias="MaxSet"       Scpi="MAXSET {Value}"       Description="Meter enters MAX modifier with numeric value as the maximum value." />
+      <Command Name="MNMXSET" Alias="MinMaxSet"       Scpi="MNMXSET {Value1},{Value2} "  Description="Meter enters MIN MAX modifier with value1 as the maximum value and value2 as the minimum value." />
+      <Command Name="HOLDTHRESH" Alias="HoldThreshold"       Scpi="HOLDTHRESH {Value}"       Description="threshold must be 1, 2, 3, or 4 (0.01%, 0.1%, 1% or 10%, respectively)" />
+      <Command Name="DBREF" Alias="DbReference"       Scpi="DBREF {Value}"       Description="Set dB reference impedance to a value between 1=2Ohm and 21=8000 Ohm." /> 
+      <Command Name="COMPHI" Alias="CompareHigh"       Scpi="COMPHI {Value}"       Description="Set compare high limit value" />
+      <Command Name="COMPLO" Alias="CompareLow"       Scpi="COMPLO {Value}"       Description="Set compare low limit value" />
+      <Command Name="SAVE" Alias="SaveSetup"         Scpi="SAVE {Value}"       Description="Saves the current running working into position, where position is 1 through 6." />
+      <Command Name="CALL" Alias="RecallSetup"         Scpi="CALL {Value}"       Description="Recalls the working status from position, where position is 1 through 6." />
     </CommandsWithParam>
     
 
@@ -121,107 +128,109 @@
       <!-- Add any additional SCPI queries here that are not already handled by DmmFunction or DmmMeasure -->
 
       <!-- IEEE 488 common queries (Table 4-8) -->
-      <Query Name="*IDN?"    Scpi="*IDN?"    Description="Get instrument identification string" />
-      <Query Name="*STB?"    Scpi="*STB?"    Description="Get status byte register value" />
-      <Query Name="*ESR?"    Scpi="*ESR?"    Description="Get and clear Event Status Register" />
-      <Query Name="*SRE?"    Scpi="*SRE?"    Description="Get Service Request Enable register mask" />
-      <Query Name="*ESE?"    Scpi="*ESE?"    Description="Get Event Status Enable register mask" />
-      <Query Name="*OPC?"    Scpi="*OPC?"    Description="Query operation complete — returns 1 when operation done" />
+      <Query Name="*IDN?" Alias="Identification"    Scpi="*IDN?"    Description="Get instrument identification string" />
+      <Query Name="*STB?" Alias="StatusByte"    Scpi="*STB?"    Description="Get status byte register value" />
+      <Query Name="*ESR?" Alias="EventStatus"    Scpi="*ESR?"    Description="Get and clear Event Status Register" />
+      <Query Name="*SRE?" Alias="ServiceRequestMask"    Scpi="*SRE?"    Description="Get Service Request Enable register mask" />
+      <Query Name="*ESE?" Alias="EventStatusMask"    Scpi="*ESE?"    Description="Get Event Status Enable register mask" />
+      <Query Name="*OPC?" Alias="OperationComplete"    Scpi="*OPC?"    Description="Query operation complete — returns 1 when operation done" />
 
 
       <!-- dB / dBm mode (Table 4-10) -->
-      <Query Name="MOD?"      Scpi="MOD?"      Description="Return modifier in use: 1=MIN 2=MAX 4=HOLD 8=dB 16=dBPower 32=REL 64=COMP." />
-      <Query Name="RELSET?"   Scpi="RELSET?"   Description="Meter returns relative base." />
-      <Query Name="DBREF?"   Scpi="DBREF?"   Description="Meter returns a value shown in Table 4-10A. This value corresponds to thereference impedance indicated." />
-      <Query Name="AUTO?"    Scpi="AUTO?"    Description="Meter returns 1 if it is in autorange or 0 if not in autorange." />
+      <Query Name="MOD?" Alias="Modifier"      Scpi="MOD?"      Description="Return modifier in use: 1=MIN 2=MAX 4=HOLD 8=dB 16=dBPower 32=REL 64=COMP." />
+      <Query Name="RELSET?" Alias="RelativeBase"   Scpi="RELSET?"   Description="Meter returns relative base." />
+      <Query Name="DBREF?" Alias="DbReference"   Scpi="DBREF?"   Description="Meter returns a value shown in Table 4-10A. This value corresponds to thereference impedance indicated." />
+      <Query Name="AUTO?" Alias="AutorangeState"    Scpi="AUTO?"    Description="Meter returns 1 if it is in autorange or 0 if not in autorange." />
 
       <!-- Compare / limits (Table 4-13) -->
-      <Query Name="COMP?"    Scpi="COMP?"    Description=" HI, LO, PASS or -- if measurement has not completed" />
-      <Query Name="HOLDTHRESH"   Scpi="HOLDTHRESH?"      Description="Meter returns Touch Hold threshold (1, 2, 3)." />
+      <Query Name="COMP?" Alias="CompareResult"    Scpi="COMP?"    Description=" HI, LO, PASS or -- if measurement has not completed" />
+      <Query Name="HOLDTHRESH" Alias="HoldThreshold"   Scpi="HOLDTHRESH?"      Description="Meter returns Touch Hold threshold (1, 2, 3)." />
 
       <!-- Output format (Table 4-15) -->
-      <Query Name="FORMAT?"  Scpi="FORMAT?"  Description="Get current output format (1=reading only, 2=reading + units)" />
+      <Query Name="FORMAT?" Alias="Format"  Scpi="FORMAT?"  Description="Get current output format (1=reading only, 2=reading + units)" />
 
-      <Query Name="SERIAL?"    Scpi="SERIAL?"    Description="Returns Meter’s serial number." />
+      <Query Name="SERIAL?" Alias="SerialNumber"    Scpi="SERIAL?"    Description="Returns Meter’s serial number." />
       
     </Queries>
 
     <RangeGroups>
 
       <RangeGroup Name="Volt_DC">
-        <Range Name=""       ScpiValue="" />
-        <Range Name="Auto"   ScpiValue="AUTO" />
-        <Range Name="200mV"  ScpiValue="1" />
-        <Range Name="2V"     ScpiValue="2" />
-        <Range Name="20V"    ScpiValue="3" />
-        <Range Name="200V"   ScpiValue="4" />
-        <Range Name="1000V"  ScpiValue="5" />
+        <Range Name="" Alias=""       ScpiValue="" />
+        <Range Name="Auto" Alias="Auto"   ScpiValue="AUTO" />
+        <Range Name="200mV" Alias="100mV-200mV"  ScpiValue="1" />
+        <Range Name="2V" Alias="1V-2V"     ScpiValue="2" />
+        <Range Name="20V" Alias="10V-20V"    ScpiValue="3" />
+        <Range Name="200V" Alias="100V-200V"   ScpiValue="4" />
+        <Range Name="1000V" Alias="1000V"  ScpiValue="5" />
       </RangeGroup>
 
       <RangeGroup Name="Volt_AC">
-        <Range Name=""       ScpiValue="" />
-        <Range Name="Auto"   ScpiValue="AUTO" />
-        <Range Name="200mV"  ScpiValue="1" />
-        <Range Name="2V"     ScpiValue="2" />
-        <Range Name="20V"    ScpiValue="3" />
-        <Range Name="200V"   ScpiValue="4" />
-        <Range Name="750V"   ScpiValue="5" />
+        <Range Name="" Alias=""       ScpiValue="" />
+        <Range Name="Auto" Alias="Auto"   ScpiValue="AUTO" />
+        <Range Name="200mV" Alias="100mV-200mV"  ScpiValue="1" />
+        <Range Name="2V" Alias="1V-2V"     ScpiValue="2" />
+        <Range Name="20V" Alias="10V-20V"    ScpiValue="3" />
+        <Range Name="200V" Alias="100V-200V"   ScpiValue="4" />
+        <Range Name="750V" Alias="750V"   ScpiValue="5" />
       </RangeGroup>
 
       <RangeGroup Name="Current_DC">
-        <Range Name=""       ScpiValue="" />
-        <Range Name="Auto"   ScpiValue="AUTO" />
-        <Range Name="200uA"  ScpiValue="1" />
-        <Range Name="2000uA"  ScpiValue="2" />
-        <Range Name="20mA"  ScpiValue="3" />     
-        <Range Name="200mA"  ScpiValue="4" />
-        <Range Name="2A"     ScpiValue="5" />
-        <Range Name="10A"    ScpiValue="6" />
+        <Range Name="" Alias=""       ScpiValue="" />
+        <Range Name="Auto" Alias="Auto"   ScpiValue="AUTO" />
+        <Range Name="200uA" Alias="200uA"  ScpiValue="1" />
+        <Range Name="2000uA" Alias="2000uA"  ScpiValue="2" />
+        <Range Name="20mA" Alias="10mA-20mA"  ScpiValue="3" />     
+        <Range Name="200mA" Alias="100mA-200mA"  ScpiValue="4" />
+        <Range Name="2A" Alias="1A-2A"     ScpiValue="5" />
+        <Range Name="10A" Alias="3A-10A"    ScpiValue="6" />
       </RangeGroup>
 
       <RangeGroup Name="Current_AC">
-        <Range Name=""       ScpiValue="" />
-        <Range Name="Auto"   ScpiValue="AUTO" />
-        <Range Name="20mA"  ScpiValue="1" />
-        <Range Name="200mA"  ScpiValue="2" />
-        <Range Name="2A"     ScpiValue="3" />
-        <Range Name="10A"    ScpiValue="4" />
+        <Range Name="" Alias=""       ScpiValue="" />
+        <Range Name="Auto" Alias="Auto"   ScpiValue="AUTO" />
+        <Range Name="20mA" Alias="10mA-20mA"  ScpiValue="1" />
+        <Range Name="200mA" Alias="100mA-200mA"  ScpiValue="2" />
+        <Range Name="2A" Alias="1A-2A"     ScpiValue="3" />
+        <Range Name="10A" Alias="3A-10A"    ScpiValue="4" />
       </RangeGroup>
 
       <RangeGroup Name="Resistance">
-        <Range Name=""       ScpiValue="" />
-        <Range Name="Auto"   ScpiValue="AUTO" />
-        <Range Name="200Ω"   ScpiValue="1" />
-        <Range Name="2kΩ"    ScpiValue="2" />
-        <Range Name="20kΩ"   ScpiValue="3" />
-        <Range Name="200kΩ"  ScpiValue="4" />
-        <Range Name="2MΩ"    ScpiValue="5" />
-        <Range Name="20MΩ"   ScpiValue="6" />
+        <Range Name="" Alias=""       ScpiValue="" />
+        <Range Name="Auto" Alias="Auto"   ScpiValue="AUTO" />
+        <Range Name="200Ω" Alias="100Ω-200Ω"   ScpiValue="1" />
+        <Range Name="2kΩ" Alias="1kΩ-2kΩ"    ScpiValue="2" />
+        <Range Name="20kΩ" Alias="10kΩ-20kΩ"   ScpiValue="3" />
+        <Range Name="200kΩ" Alias="100kΩ-200kΩ"  ScpiValue="4" />
+        <Range Name="2MΩ" Alias="1MΩ-2MΩ"    ScpiValue="5" />
+        <Range Name="20MΩ" Alias="10MΩ-20MΩ"   ScpiValue="6" />
       </RangeGroup>
 
       <RangeGroup Name="Frequency">
-        <Range Name=""       ScpiValue="" />
-        <Range Name="Auto"   ScpiValue="AUTO" />
-        <Range Name="2kHz"   ScpiValue="1" />
-        <Range Name="20kHz"    ScpiValue="2" />
-        <Range Name="200kHz"   ScpiValue="3" />
-        <Range Name="1000kHz"  ScpiValue="4" />
+        <Range Name="" Alias=""       ScpiValue="" />
+        <Range Name="Auto" Alias="Auto"   ScpiValue="AUTO" />
+        <Range Name="2kHz" Alias="2kHz"   ScpiValue="1" />
+        <Range Name="20kHz" Alias="20kHz"    ScpiValue="2" />
+        <Range Name="200kHz" Alias="200kHz"   ScpiValue="3" />
+        <Range Name="1000kHz" Alias="1000kHz"  ScpiValue="4" />
       </RangeGroup>
       
 
       <RangeGroup Name="Fixed_Auto">
-        <Range Name="Auto" ScpiValue="" />
+        <Range Name="Auto" Alias="Auto" ScpiValue="" />
       </RangeGroup>
 
     </RangeGroups>
 
     <Function Name=""
+              Alias=""
               Unit="" 
               ConfigCommandPrimary=""
               ConfigCommandSecondary=""
               ScpiValue="" />
 
     <Function Name="DC Volt"
+              Alias="DCVolt"
               Unit="Vdc"
               ConfigCommandPrimary="VDC"
               ConfigCommandSecondary="VDC2"
@@ -229,6 +238,7 @@
               RangeGroup="Volt_DC" />
 
     <Function Name="AC Volt"
+              Alias="ACVolt"
               Unit="Vac"
               ConfigCommandPrimary="VAC"
               ConfigCommandSecondary="VAC2"
@@ -236,6 +246,7 @@
               RangeGroup="Volt_AC" />
 
     <Function Name="AC + DC rms Volt"
+              Alias="ACDCVolt"
               Unit="Vacdc"
               ConfigCommandPrimary="VACDC"
               ConfigCommandSecondary=""
@@ -243,6 +254,7 @@
               RangeGroup="Volt_AC" />
 
     <Function Name="DC Current"
+              Alias="DCCurrent"
               Unit="Adc"
               ConfigCommandPrimary="ADC"
               ConfigCommandSecondary="ADC2"
@@ -250,6 +262,7 @@
               RangeGroup="Current_DC" />
 
     <Function Name="AC Current"
+              Alias="ACCurrent"
               Unit="Aac"
               ConfigCommandPrimary="AAC"
               ConfigCommandSecondary="AAC2"
@@ -257,20 +270,32 @@
               RangeGroup="Current_AC" />
 
     <Function Name="AC + DC rms Current"
+              Alias="ACDCCurrent"
               Unit="Aacdc"
               ConfigCommandPrimary="AACDC"
               ConfigCommandSecondary=""
               ScpiValue="AACDC"
               RangeGroup="Current_AC" />
 
-    <Function Name="Resistance"
+    <Function Name="Resistance 2W"
+              Alias="Resistance2W"
               Unit="Ohms"
-              ConfigCommandPrimary="OHMS"
+              ConfigCommandPrimary="OHMS;WIRE2"
               ConfigCommandSecondary="OHMS2"
               ScpiValue="OHMS"
               RangeGroup="Resistance" />
 
+    <Function Name="Resistance 4W"
+              Alias="Resistance4W"
+              Unit="Ohms"
+              ConfigCommandPrimary="OHMS;WIRE4"
+              ConfigCommandSecondary=""
+              ScpiValue="OHMS"
+              RangeGroup="Resistance" />
+    
+
     <Function Name="Frequency"
+              Alias="Frequency"
               Unit="Hz"
               ConfigCommandPrimary="FREQ"
               ConfigCommandSecondary="FREQ2"
@@ -279,24 +304,26 @@
     </Function>
 
     <Function Name="Continuity"
+              Alias="Continuity"
               Unit="Ohms"
               ConfigCommandPrimary="CONT"
               ConfigCommandSecondary=""
               ScpiValue="CONT"
               RangeGroup="Fixed_Auto">
       <SpeedProfiles>
-        <Speed Name="Default" ScpiValue="" />
+        <Speed Name="Default" Alias="Default" ScpiValue="" />
       </SpeedProfiles>
     </Function>
 
     <Function Name="Diode"
+              Alias="Diode"
               Unit="Vdc"
               ConfigCommandPrimary="DIODE"
               ConfigCommandSecondary=""
               ScpiValue="DIODE"
               RangeGroup="Fixed_Auto">
       <SpeedProfiles>
-        <Speed Name="Default" ScpiValue="" />
+        <Speed Name="Default" Alias="Default" ScpiValue="" />
       </SpeedProfiles>
     </Function>
 

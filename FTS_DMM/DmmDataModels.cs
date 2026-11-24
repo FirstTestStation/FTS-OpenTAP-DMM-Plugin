@@ -20,6 +20,7 @@ namespace FTS_DMM
     public class DmmCommand
     {
         public string Name { get; set; }         // Short label e.g. "CLR2"
+        public string Alias { get; set; }        // standard name stored in the TapPlan (defaults to Name)
         public string Scpi { get; set; }         // Actual SCPI string e.g. "CLR2"
         public string Description { get; set; }  // Human-readable e.g. "Turn off secondary display"
     }
@@ -27,6 +28,7 @@ namespace FTS_DMM
     public class DmmParamCommand
     {
         public string Name { get; set; }         // Short label e.g. "RELSET"
+        public string Alias { get; set; }        // standard name stored in the TapPlan (defaults to Name)
         public string Scpi { get; set; }         // Template with {Value} or {Value1},{Value2} e.g. "MNMXSET {Value1},{Value2}"
         public string Description { get; set; }  // Human-readable e.g. "Set Min/Max with preset values"
         public string ParamLabel { get; set; }   // Label for first value field e.g. "Max Value"
@@ -39,6 +41,7 @@ namespace FTS_DMM
     public class DmmQuery
     {
         public string Name { get; set; }         // Short label e.g. "FUNC1?"
+        public string Alias { get; set; }        // standard name stored in the TapPlan (defaults to Name)
         public string Scpi { get; set; }         // Actual SCPI string e.g. "FUNC1?"
         public string Description { get; set; }  // Human-readable e.g. "Get primary display function"
     }
@@ -70,6 +73,7 @@ namespace FTS_DMM
     public class DmmFuncSet
     {
         public string Name { get; set; }
+        public string Alias { get; set; }                 // standard name stored in the TapPlan (defaults to Name)
         public string Unit { get; set; }
         public string ConfigCommandPrimary { get; set; }   // "VDC" or "CONF:VOLT:DC"
         public string ConfigCommandSecondary { get; set; } // "VDC2" or ""
@@ -84,12 +88,14 @@ namespace FTS_DMM
     public class DmmRange
     {
         public string Name { get; set; }
+        public string Alias { get; set; }                 // standard name stored in the TapPlan (defaults to Name)
         public string ScpiValue { get; set; }
     }
 
     public class DmmSpeed
     {
         public string Name { get; set; }
+        public string Alias { get; set; }                 // standard name stored in the TapPlan (defaults to Name)
         public string ScpiValue { get; set; }
     }
 
@@ -102,6 +108,7 @@ namespace FTS_DMM
     public class DmmTriggerSource
     {
         public string Name { get; set; }
+        public string Alias { get; set; }                 // standard name stored in the TapPlan (defaults to Name)
         public string Command { get; set; }
         public string ScpiValue { get; set; }
     }

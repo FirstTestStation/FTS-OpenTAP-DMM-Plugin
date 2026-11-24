@@ -35,11 +35,16 @@ namespace FTS_DMM
         public double MeasuredValue { get; set; }
 
         [Output]
-        [Display("Measured Unit", Group: "Output", Order: 21)]
+        [Display("Scientific Value", Group: "Output", Order: 21)]
+        public string MeasuredValueFormatted => MeasuredValue.ToString("E2", CultureInfo.InvariantCulture);
+
+        [Output]
+        [Display("Measured Unit", Group: "Output", Order: 22)]
         public string MeasuredUnit { get; set; }
 
-      
 
+
+     
         #endregion
 
         public override void Run()
