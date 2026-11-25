@@ -130,8 +130,8 @@ The package ships the validation plans, the bench settings they need and the log
 
 | File | Purpose | Status |
 |---|---|---|
-| `Fluke_8808A_True_Validation.TapPlan` | Full validation of the Fluke 8808A | Verified |
-| `Keysight_34401A_Validation.TapPlan` | Validation plan for the Keysight 34401A | Not Tested |
+| `Fluke_8808A_Validation_[Verified].TapPlan` | Full validation of the Fluke 8808A | Verified & Simulated|
+| `Keysight_34401A_Validation_[Simulated].TapPlan` | Validation plan for the Keysight 34401A | Not Tested |
 | `DMM.TapSettings` | Bench settings: the DMM instrument entry named `DMM` that the plans reference | — |
 | `Logs/Fluke_8808A-<date>.txt` | Log of the validation run on the real Fluke 8808A, kept as the evidence behind the **Verified** status | — |
 

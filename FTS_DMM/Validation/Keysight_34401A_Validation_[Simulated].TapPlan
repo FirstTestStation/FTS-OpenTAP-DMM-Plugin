@@ -23,7 +23,7 @@
         </TestStep>
         <TestStep type="FTS_DMM.DmmDirectCommand" Id="62b68f45-14b1-402e-8bc1-40e86f8c0b32">
           <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
-          <CommandAlias>ClearStatus</CommandAlias>
+          <CommandAlias>Reset</CommandAlias>
           <ParamCommandAlias></ParamCommandAlias>
           <QueryAlias></QueryAlias>
           <ScpiCommand>*CLS</ScpiCommand>
@@ -32,7 +32,7 @@
           <Validate>false</Validate>
           <ValidationQuery></ValidationQuery>
           <ExpectedResponse></ExpectedResponse>
-          <Name Metadata="Step Name">1.2 - DMM Clear Status Register</Name>
+          <Name Metadata="Step Name">1.2 - DMM Reset Instrument</Name>
           <ChildTestSteps />
         </TestStep>
         <TestStep type="FTS_DMM.DmmDirectQuery" Id="b10e097a-8768-44e8-93f3-b165a66e5903">
@@ -1013,8 +1013,8 @@
           <CheckResponse>true</CheckResponse>
           <MatchMode>Numeric</MatchMode>
           <Expected></Expected>
-          <LowLimit>0.1</LowLimit>
-          <HighLimit>0.1</HighLimit>
+          <LowLimit>0</LowLimit>
+          <HighLimit>0</HighLimit>
           <ExpectedNumber />
           <Tolerance />
           <Name Metadata="Step Name">6.1g - CALC:NULL:OFFS? - Get stored offset</Name>
@@ -1168,7 +1168,7 @@
           <ScpiQuery>CALC:DB:REF?</ScpiQuery>
           <CheckResponse>true</CheckResponse>
           <MatchMode>Substring</MatchMode>
-          <Expected>10</Expected>
+          <Expected>0</Expected>
           <LowLimit>-1E-06</LowLimit>
           <HighLimit>1E-06</HighLimit>
           <ExpectedNumber />

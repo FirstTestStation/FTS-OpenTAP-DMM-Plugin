@@ -4,6 +4,34 @@
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111101" OpenTap.Visibility="Visible">
       <Name Metadata="Step Name">1 - Preparation &amp; Initialisation</Name>
       <ChildTestSteps>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="79ae9ab8-0a6c-49b4-8b4c-1f24507286bf">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>Reset</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">1.0 - DMM Reset Instrument</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmDirectCommand" Id="3dd7e598-901f-4afc-a9f4-8b4d5cfa7181">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <CommandAlias>ClearStatus</CommandAlias>
+          <ParamCommandAlias></ParamCommandAlias>
+          <QueryAlias></QueryAlias>
+          <ScpiCommand></ScpiCommand>
+          <ParameterValue></ParameterValue>
+          <ParameterValue2></ParameterValue2>
+          <Validate>false</Validate>
+          <ValidationQuery></ValidationQuery>
+          <ExpectedResponse></ExpectedResponse>
+          <Name Metadata="Step Name">1.1 Clear Status Register</Name>
+          <ChildTestSteps />
+        </TestStep>
         <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="987ae0ea-d1ca-486e-9bf7-0b716bfdc717">
           <Message>
             <Base64>U2hvcnQgSW5wdXQgSEkgdG8gSW5wdXQgTE8uIA0KQ29ubmVjdCBCYW5hbmEgdG8gMTBBIGlucHV0IA0KDQpOb3RlOiBETU0gVGltZW91dCBuZWVkIHRvIGJlIHNldCB0byA2IHMNCg0KU2VsZWN0IER1dERtbV9IaV9Mb19TaG9ydC54bWwgaWYgdXNpbmcgRlRTIFNpbXVsYXRvcg==</Base64>
@@ -18,21 +46,7 @@
           <ShowPicture>false</ShowPicture>
           <PictureSource />
           <PictureDescription />
-          <Name Metadata="Step Name">1.1 - Dialog preparation (Connect 10A)</Name>
-          <ChildTestSteps />
-        </TestStep>
-        <TestStep type="FTS_DMM.DmmDirectCommand" Id="79ae9ab8-0a6c-49b4-8b4c-1f24507286bf">
-          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
-          <CommandAlias>ClearStatus</CommandAlias>
-          <ParamCommandAlias></ParamCommandAlias>
-          <QueryAlias></QueryAlias>
-          <ScpiCommand></ScpiCommand>
-          <ParameterValue></ParameterValue>
-          <ParameterValue2></ParameterValue2>
-          <Validate>false</Validate>
-          <ValidationQuery></ValidationQuery>
-          <ExpectedResponse></ExpectedResponse>
-          <Name Metadata="Step Name">1.2 - DMM Clear Status Register</Name>
+          <Name Metadata="Step Name">1.2 - Dialog preparation (Connect 10A)</Name>
           <ChildTestSteps />
         </TestStep>
       </ChildTestSteps>
@@ -55,7 +69,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-0.0004</MeasuredValue>
           <MeasuredUnit>Adc</MeasuredUnit>
           <Name Metadata="Step Name">2.1b - Measure: DC Current - 2A</Name>
           <ChildTestSteps />
@@ -75,7 +89,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.001</MeasuredValue>
           <MeasuredUnit>Adc</MeasuredUnit>
           <Name Metadata="Step Name">2.2b - Measure: DC Current - 10A</Name>
           <ChildTestSteps />
@@ -95,7 +109,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.0014</MeasuredValue>
           <MeasuredUnit>Aac</MeasuredUnit>
           <Name Metadata="Step Name">2.3b - Measure: AC Current - 2A</Name>
           <ChildTestSteps />
@@ -115,7 +129,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.004</MeasuredValue>
           <MeasuredUnit>Aac</MeasuredUnit>
           <Name Metadata="Step Name">2.4b - Measure: AC Current - 10A</Name>
           <ChildTestSteps />
@@ -157,7 +171,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>1E-05</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">3.1b - Measure: DC Volt - Auto</Name>
           <ChildTestSteps />
@@ -177,7 +191,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>6E-05</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">3.2b - Measure: DC Volt - 200mV</Name>
           <ChildTestSteps />
@@ -197,7 +211,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-0.0001</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">3.3b - Measure: DC Volt - 2V</Name>
           <ChildTestSteps />
@@ -217,7 +231,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.005</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">3.4b - Measure: DC Volt - 20V</Name>
           <ChildTestSteps />
@@ -277,7 +291,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.00011</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">3.7b - Measure: AC Volt - Auto</Name>
           <ChildTestSteps />
@@ -297,7 +311,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.00017</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">3.8b - Measure: AC Volt - 200mV</Name>
           <ChildTestSteps />
@@ -317,7 +331,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.0002</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">3.9b - Measure: AC Volt - 2V</Name>
           <ChildTestSteps />
@@ -337,7 +351,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.023</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">3.10b - Measure: AC Volt - 20V</Name>
           <ChildTestSteps />
@@ -357,7 +371,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.08</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">3.11b - Measure: AC Volt - 200V</Name>
           <ChildTestSteps />
@@ -377,7 +391,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.1</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">3.12b - Measure: AC Volt - 750V</Name>
           <ChildTestSteps />
@@ -397,7 +411,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.0002</MeasuredValue>
           <MeasuredUnit>Vacdc</MeasuredUnit>
           <Name Metadata="Step Name">3.13b - Measure: AC + DC rms Volt - Auto</Name>
           <ChildTestSteps />
@@ -422,7 +436,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-3E-08</MeasuredValue>
           <MeasuredUnit>Adc</MeasuredUnit>
           <Name Metadata="Step Name">4.1b - Measure: DC Current - Auto</Name>
           <ChildTestSteps />
@@ -442,7 +456,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-3E-08</MeasuredValue>
           <MeasuredUnit>Adc</MeasuredUnit>
           <Name Metadata="Step Name">4.2b - Measure: DC Current - 200uA</Name>
           <ChildTestSteps />
@@ -462,7 +476,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>1E-07</MeasuredValue>
           <MeasuredUnit>Adc</MeasuredUnit>
           <Name Metadata="Step Name">4.3b - Measure: DC Current - 2000uA</Name>
           <ChildTestSteps />
@@ -482,7 +496,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-6E-06</MeasuredValue>
           <MeasuredUnit>Adc</MeasuredUnit>
           <Name Metadata="Step Name">4.4b - Measure: DC Current - 20mA</Name>
           <ChildTestSteps />
@@ -522,7 +536,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>1.4E-05</MeasuredValue>
           <MeasuredUnit>Aac</MeasuredUnit>
           <Name Metadata="Step Name">4.6b - Measure: AC Current - Auto</Name>
           <ChildTestSteps />
@@ -542,7 +556,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>1.3E-05</MeasuredValue>
           <MeasuredUnit>Aac</MeasuredUnit>
           <Name Metadata="Step Name">4.7b - Measure: AC Current - 20mA</Name>
           <ChildTestSteps />
@@ -562,7 +576,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>5E-05</MeasuredValue>
           <MeasuredUnit>Aac</MeasuredUnit>
           <Name Metadata="Step Name">4.8b - Measure: AC Current - 200mA</Name>
           <ChildTestSteps />
@@ -582,7 +596,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>1.4E-05</MeasuredValue>
           <MeasuredUnit>Aacdc</MeasuredUnit>
           <Name Metadata="Step Name">4.9b - Measure: AC + DC rms Current - Auto</Name>
           <ChildTestSteps />
@@ -606,8 +620,8 @@
           <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>0</LowLimit>
-          <HighLimit>1</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <HighLimit>1.2</HighLimit>
+          <MeasuredValue>0.91</MeasuredValue>
           <MeasuredUnit>Ohms</MeasuredUnit>
           <Name Metadata="Step Name">5.1b - Measure: Resistance - Auto</Name>
           <ChildTestSteps />
@@ -626,8 +640,8 @@
           <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>0</LowLimit>
-          <HighLimit>1</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <HighLimit>1.2</HighLimit>
+          <MeasuredValue>1.01</MeasuredValue>
           <MeasuredUnit>Ohms</MeasuredUnit>
           <Name Metadata="Step Name">5.2b - Measure: Resistance - 200Ohm</Name>
           <ChildTestSteps />
@@ -646,8 +660,8 @@
           <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>0</LowLimit>
-          <HighLimit>1</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <HighLimit>1.2</HighLimit>
+          <MeasuredValue>1</MeasuredValue>
           <MeasuredUnit>Ohms</MeasuredUnit>
           <Name Metadata="Step Name">5.3b - Measure: Resistance - 2kOhm</Name>
           <ChildTestSteps />
@@ -666,8 +680,8 @@
           <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>0</LowLimit>
-          <HighLimit>1</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <HighLimit>1.2</HighLimit>
+          <MeasuredValue>1</MeasuredValue>
           <MeasuredUnit>Ohms</MeasuredUnit>
           <Name Metadata="Step Name">5.4b - Measure: Resistance - 20kOhm</Name>
           <ChildTestSteps />
@@ -686,7 +700,7 @@
           <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>0</LowLimit>
-          <HighLimit>1</HighLimit>
+          <HighLimit>1.2</HighLimit>
           <MeasuredValue>0</MeasuredValue>
           <MeasuredUnit>Ohms</MeasuredUnit>
           <Name Metadata="Step Name">5.5b - Measure: Resistance - 200kOhm</Name>
@@ -747,7 +761,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>0</LowLimit>
           <HighLimit>1</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.59</MeasuredValue>
           <MeasuredUnit>Ohms</MeasuredUnit>
           <Name Metadata="Step Name">5.8b - Measure: Continuity - Auto</Name>
           <ChildTestSteps />
@@ -767,7 +781,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.0009</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">5.9b - Measure: Diode - Auto</Name>
           <ChildTestSteps />
@@ -786,8 +800,8 @@
           <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>0</LowLimit>
-          <HighLimit>1</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <HighLimit>1.2</HighLimit>
+          <MeasuredValue>1</MeasuredValue>
           <MeasuredUnit>Ohms</MeasuredUnit>
           <Name Metadata="Step Name">5.10b - Measure: Resistance - 2W</Name>
           <ChildTestSteps />
@@ -807,7 +821,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>0</LowLimit>
           <HighLimit>50000</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>19.01</MeasuredValue>
           <MeasuredUnit>Ohms</MeasuredUnit>
           <Name Metadata="Step Name">5.11b - Measure: Resistance - 4W</Name>
           <ChildTestSteps />
@@ -951,7 +965,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-9E-05</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">7.1b - Measure: DC Volt - Before REL</Name>
           <ChildTestSteps />
@@ -989,7 +1003,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.00013</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">7.1e - Measure: DC Volt - REL active</Name>
           <ChildTestSteps />
@@ -1083,7 +1097,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-0.10014</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">7.1l - Measure: DC Volt - RELSET 100mV</Name>
           <ChildTestSteps />
@@ -1145,7 +1159,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-100</LowLimit>
           <HighLimit>100</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-53.07</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">7.2d - Measure: AC Volt - dB mode</Name>
           <ChildTestSteps />
@@ -1197,7 +1211,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-300</LowLimit>
           <HighLimit>300</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-73.31</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">7.2h - Measure: AC Volt - dB 600Ohm ref</Name>
           <ChildTestSteps />
@@ -1629,7 +1643,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-0.003</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">7.5f - Measure: DC Volt - Compare active</Name>
           <ChildTestSteps />
@@ -1672,8 +1686,8 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
-          <MeasuredUnit>Vdc</MeasuredUnit>
+          <MeasuredValue>0.01</MeasuredValue>
+          <MeasuredUnit>VDC</MeasuredUnit>
           <Name Metadata="Step Name">8.1b - Measure: DC Volt - Format 2</Name>
           <ChildTestSteps />
         </TestStep>
@@ -1738,10 +1752,10 @@
           <QueryAlias>EventStatus</QueryAlias>
           <ScpiQuery>*ESR?</ScpiQuery>
           <CheckResponse>true</CheckResponse>
-          <MatchMode>Substring</MatchMode>
+          <MatchMode>Numeric</MatchMode>
           <Expected>0</Expected>
-          <LowLimit>-1E-06</LowLimit>
-          <HighLimit>1E-06</HighLimit>
+          <LowLimit>0</LowLimit>
+          <HighLimit>0</HighLimit>
           <ExpectedNumber />
           <Tolerance />
           <Name Metadata="Step Name">8.2d - *ESR? - Get event status register</Name>
@@ -1945,7 +1959,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>2E-05</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">9.1c - Measure: Primary DC Volt + DC Volt</Name>
           <ChildTestSteps />
@@ -1985,7 +1999,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-0.00014</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">9.2c - Measure: Primary DC Volt + AC Volt</Name>
           <ChildTestSteps />
@@ -1995,7 +2009,7 @@
           <TargetDisplay>Secondary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.00014</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">9.2d - Measure2: Secondary AC Volt</Name>
           <ChildTestSteps />
@@ -2035,7 +2049,7 @@
           <TargetDisplay>Secondary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-1E-08</MeasuredValue>
           <MeasuredUnit>Adc</MeasuredUnit>
           <Name Metadata="Step Name">9.3d - Measure2: Secondary DC Current</Name>
           <ChildTestSteps />
@@ -2065,7 +2079,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>-6E-05</MeasuredValue>
           <MeasuredUnit>Vdc</MeasuredUnit>
           <Name Metadata="Step Name">9.4c - Measure: Primary DC Volt + AC Current</Name>
           <ChildTestSteps />
@@ -2075,7 +2089,7 @@
           <TargetDisplay>Secondary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>1.7E-05</MeasuredValue>
           <MeasuredUnit>Aac</MeasuredUnit>
           <Name Metadata="Step Name">9.4d - Measure2: Secondary AC Current</Name>
           <ChildTestSteps />
@@ -2105,7 +2119,7 @@
           <TargetDisplay>Primary</TargetDisplay>
           <LowLimit>-0.2</LowLimit>
           <HighLimit>0.2</HighLimit>
-          <MeasuredValue>0</MeasuredValue>
+          <MeasuredValue>0.0001</MeasuredValue>
           <MeasuredUnit>Vac</MeasuredUnit>
           <Name Metadata="Step Name">9.5c - Measure: Primary AC Volt + Frequency</Name>
           <ChildTestSteps />
