@@ -35,7 +35,9 @@
 
     <File Path="Packages/FTS_DMM/Validation/Logs/*.txt"
   SourcePath="Packages/FTS_DMM/Validation/Logs/*.txt" />
- 
+
+    <!-- License -->
+    <File Path="Packages/FTS_DMM/LICENSE.txt" SourcePath="..\..\..\LICENSE"/>
 
   </Files>
 

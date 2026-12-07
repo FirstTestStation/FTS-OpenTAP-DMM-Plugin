@@ -11,7 +11,7 @@ An [OpenTAP](https://www.opentap.io/) plugin providing test steps and instrument
 | Model | Interface | Dual Display | Validation status |
 |---|---|---|---|
 | Fluke 8808A | RS-232 | ✓ | Verified |
-| Keysight 34401A | RS-232 / GPIB | | Not Tested |
+| Keysight 34401A | RS-232 / GPIB | | Simulated |
 
 See *Validation status* below for the meaning of each status.
 
@@ -159,7 +159,7 @@ Before running a validation plan, the instrument must be defined in **Keysight C
 
 1. Connect the DMM to the computer (RS-232 or GPIB).
 2. Open **Keysight Connection Expert** and check that the instrument is detected under *Devices and Interfaces*, with its communication settings matching the instrument configuration.
-3. Define the alias **`8088A`** for the instrument address. This is the address name already selected in the imported `DMM.TapSettings`, so the plans work without any change in the instrument settings. In Keysight Connection Expert, the alias is set in the instrument properties as the VISA alias.
+3. Define the alias **`DMM`** for the instrument address. This is the address name already selected in the imported `DMM.TapSettings`, so the plans work without any change in the instrument settings. In Keysight Connection Expert, the alias is set in the instrument properties as the VISA alias.
 4. Test the communication with **Interactive IO**: send the `*IDN?` query and check that the instrument returns its identification string.
 
 > **Note:** Connection Expert is used here as an example. Any other tool that can define the resource and test the communication can be used instead, such as NI-MAX or a Python script (for example with PyVISA).

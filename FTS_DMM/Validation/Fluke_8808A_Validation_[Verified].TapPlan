@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TestPlan type="OpenTap.TestPlan">
   <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="979f3f48-2100-43b1-9741-baf4c154e69b">
+      <Message>
+        <Base64>VmFsaWRhdGlvbiBpcyBwZXJmb3JtZWQgd2l0aG91dCBhbnkgZml4dHVyZSBjb25uZWN0ZWQuIA0KSW1wb3J0IERNTS5UYXBTZXR0aW5ncyBmcm9tIFZhbGlkYXRpb24gZm9sZGVyDQoNCklmIHlvdSB1c2UgRlRTX1NpbXVsYXRvciwgaW1wb3J0IEZUU19TSU0ueG1sIGZyb20gdGhlIFR1dG9yaWFsL1Rlc3RTZXF1ZW5jZSBmb2xkZXIuDQpXaXRoIEZUU19TaW11bGF0b3IsIFNlbGVjdCBEdXREbW1fSGlfTG9fU2hvcnQueG1sIGlmIHVzaW5nIEZUUyBTaW11bGF0b3I=</Base64>
+      </Message>
+      <Title>AWG Validation</Title>
+      <Buttons>OkCancel</Buttons>
+      <PositiveAnswer>Pass</PositiveAnswer>
+      <NegativeAnswer>Pass</NegativeAnswer>
+      <UseTimeout>false</UseTimeout>
+      <Timeout>5</Timeout>
+      <DefaultAnswer>NotSet</DefaultAnswer>
+      <ShowPicture>false</ShowPicture>
+      <PictureSource />
+      <PictureDescription />
+      <Name Metadata="Step Name">Dialog Validation DMM</Name>
+      <ChildTestSteps />
+    </TestStep>
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="11111111-1111-4111-8111-111111111101" OpenTap.Visibility="Visible">
       <Name Metadata="Step Name">1 - Preparation &amp; Initialisation</Name>
       <ChildTestSteps>
@@ -2172,5 +2189,6 @@
   </Steps>
   <Package.Dependencies>
     <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="FTS_DMM" Version="^1.0.0" />
   </Package.Dependencies>
 </TestPlan>
