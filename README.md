@@ -211,21 +211,58 @@ The same alias can therefore hide different SCPI on each model. A `DmmDirectQuer
 A TapPlan saved with one DMM can therefore run on another one without edits, as long as the alias exists in the XML of the target model. If it does not, the step fails with a clear message. The **Fluke 8808A** XML is the reference vocabulary, because it is the profile validated on hardware: the other XML files reuse its alias names. Alias names must not be changed once TapPlans use them.
 
 ---
-
 ## Build
 
 ### Prerequisites
 - Visual Studio 2022 or later with the .NET 9 SDK (`net9.0-windows`)
 - OpenTAP 9.x (restored automatically through the `OpenTAP` NuGet package)
+- Git, with the full history and the tags of the repository (no shallow clone)
+
+### Versioning
+
+The package version is computed by OpenTAP's *Git assisted versioning*:
+
+- `package.xml` uses `Version="$(GitVersion)"`, and the DLL receives the same version.
+- The `.gitversion` file at the root of the repository sets the first three numbers:
+  ```
+  version = 1.0.0
+  ```
+- The rest comes from the Git history:
+
+| Build from | Resulting version |
+|---|---|
+| Commit with an **annotated tag** `vX.Y.Z` | `X.Y.Z` (release) |
+| Branch `main` / `master` / `develop`, no tag | `X.Y.Z-beta.N+<hash>` |
+| Any other branch | `X.Y.Z-alpha.N.M+<hash>.<branch>` |
+
+Only **annotated** tags are recognized.
+
+To preview the version, run from the project output folder (`FTS_DMM\bin\Release`):
+
+```powershell
+.\tap sdk gitversion
+```
 
 ### Build and Pack (Visual Studio)
 
-1. Set the package version in `package.xml` (`Version` attribute of the `<Package>` element); it is also applied to the DLL.
+1. Check the version with `.\tap sdk gitversion`.
 2. Set the configuration to **Release** (the package is only created in Release).
 3. In Solution Explorer, right-click the project and select **Pack**.
 
-This builds the plugin and produces `FTS_DMM.<version>.TapPackage` containing the DLL, all XML definition files (`DmmModels/`) and the validation files (`Validation/`: TapPlans, `DMM.TapSettings` and the validation log).
+This produces `FTS_DMM.<version>.TapPackage` containing the DLL, all XML definition files (`DmmModels/`) and the validation files (`Validation/`: TapPlans, `DMM.TapSettings` and the validation log).
 
+### Releasing a new version
+
+1. Update `version` in `.gitversion` if the number changes, then commit all changes.
+2. Create and push an annotated tag:
+   ```sh
+   git tag -a v1.0.0 -m "version 1.0.0"
+   git push origin v1.0.0
+   ```
+3. Check that `.\tap sdk gitversion` returns exactly `1.0.0`, then build in **Release** and pack.
+4. Attach the `.TapPackage` to a GitHub release.
+
+> **Warning:** Never move or reuse a tag after a package has been published. Fix the problem in a new patch version instead.
 ---
 
 ## Adding a New Instrument Model

@@ -19,6 +19,7 @@ namespace FTS_DMM
         private string _successPrompt = null;
         private string _commandErrorPrompt = null;
         private string _executionErrorPrompt = null;
+        private readonly Queue<string> _rxLines = new Queue<string>(); // lines received but not yet consumed
         #endregion
 
 
@@ -56,7 +57,7 @@ namespace FTS_DMM
             }
         }
 
-        [Display("Send Remote on Open", Group: "Connection", Order: 1.1,Description: "Puts the meter into remote state.")]
+        [Display("Send Remote on Open", Group: "Connection", Order: 1.1, Description: "Puts the meter into remote state.")]
         public bool SendRemoteOnOpen { get; set; } = true;
 
         [Display("Send Local on Close", Group: "Connection", Order: 1.2, Description: "Puts the Meter into Local state.")]
@@ -142,6 +143,14 @@ namespace FTS_DMM
                 Log.Info("[Open] SendRemoteOnOpen=false → skipping Remote mode");
             }
 
+            if (_hasPrompt)
+            {
+                // Realign the answer stream: stale prompts (e.g. the one following the *STB? answer) are skipped,
+                // then the answer and its own prompt are consumed, leaving the buffer clean.
+                try { ExecuteCommand("*STB?", expectQuery: true); }
+                catch (Exception ex) { Log.Warning($"[Open] Prompt resync failed: {ex.Message}"); }
+            }
+
             Log.Info("[Open] Open() completed successfully");
         }
 
@@ -196,36 +205,60 @@ namespace FTS_DMM
 
         public string ExecuteCommand(string command, bool expectQuery = false)
         {
+            // Prompt-based instruments (e.g. Fluke 8808A): parse the answer ourselves
+            if (_hasPrompt && (expectQuery || !_useOpcSync))
+                return ExecuteWithPrompt(command, expectQuery);
+
             string response = null;
 
             if (expectQuery)
             {
                 response = ScpiQuery(command).Trim();
-                if (_hasPrompt)
-                {
-                    CheckPromptForErrors(command, response);
-                    ReadSinglePromptRaw();
-                }
+            }
+            else if (_useOpcSync)
+            {
+                string opcResponse = ScpiQuery($"{command};*OPC?").Trim();
+                if (opcResponse != "1")
+                    Log.Warning("OPC Sync failed for command '{0}'. Received: '{1}'", command, opcResponse);
             }
             else
             {
-                if (_useOpcSync)
-                {
-                    string opcResponse = ScpiQuery($"{command};*OPC?").Trim();
-                    if (opcResponse != "1")
-                        Log.Warning("OPC Sync failed for command '{0}'. Received: '{1}'", command, opcResponse);
-                }
-                else
-                {
-                    ScpiCommand(command);
-                    if (_hasPrompt)
-                    {
-                        string prompt = ReadSinglePromptRaw();
-                        CheckPromptForErrors(command, prompt);
-                    }
-                }
+                ScpiCommand(command);
             }
             return response;
+        }
+
+        /// <summary>
+        /// Sends a command and reads lines until the success prompt.
+        /// Stale prompts received before the data line are skipped, so a missed prompt
+        /// can no longer shift the following answers.
+        /// </summary>
+        private string ExecuteWithPrompt(string command, bool expectQuery)
+        {
+            _rxLines.Clear(); // anything received before this command is stale
+            ScpiCommand(command); // write only, the answer is parsed below
+
+            string data = null;
+            while (true)
+            {
+                string line = ReadLineRaw();
+                if (line == null)
+                    throw new TimeoutException($"DMM: no prompt received after '{command}'.");
+
+                if (line == _successPrompt)
+                {
+                    if (expectQuery && data == null) continue; // stale prompt before the data: skip it
+                    break;                                     // end of this command's answer
+                }
+
+                CheckPromptForErrors(command, line); // throws on command/execution error prompts
+                if (data == null) data = line;
+            }
+
+            if (expectQuery && data == null)
+                throw new InvalidOperationException($"DMM: no data returned for '{command}'.");
+
+            return data;
         }
 
         private void CheckPromptForErrors(string command, string prompt)
@@ -239,7 +272,7 @@ namespace FTS_DMM
             {
                 string errorType = isCmdError ? "Command Error (Syntax)" : "Execution Error (Logic)";
                 string msg = $"DMM Hardware {errorType} on '{command}'. Received Prompt: '{prompt}'";
-               // Log.Error(msg);
+                // Log.Error(msg);
                 throw new Exception(msg); // Halt execution on hardware error
             }
         }
@@ -281,15 +314,35 @@ namespace FTS_DMM
             catch { return null; }
         }
 
+        // Returns the next non-empty line, or null on timeout (one IO read may deliver several lines).
+        private string ReadLineRaw()
+        {
+            while (_rxLines.Count == 0)
+            {
+                string chunk = ReadSinglePromptRaw();
+                if (chunk == null) return null;
+                foreach (var l in chunk.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                    if (l.Trim().Length > 0) _rxLines.Enqueue(l.Trim());
+            }
+            return _rxLines.Dequeue();
+        }
+
         private void FlushOutputQueue()
         {
+            _rxLines.Clear();
             int originalTimeout = IoTimeout;
             IoTimeout = 200;
-            for (int i = 0; i < 5; i++)
+            try
             {
-                if (ReadSinglePromptRaw() == null) break;
+                for (int i = 0; i < 5; i++)
+                {
+                    if (ReadSinglePromptRaw() == null) break;
+                }
             }
-            IoTimeout = originalTimeout;
+            finally
+            {
+                IoTimeout = originalTimeout;
+            }
             Log.Info("Flush Output Queue.");
         }
         #endregion

@@ -2,42 +2,54 @@
 <Package Name="FTS_DMM"
          xmlns="http://opentap.io/schemas/package"
          InfoLink="https://firstteststation.github.io/FTS_Website/"
-         Version="1.0.0"
-         OS="Windows,Linux">
+         OS="Windows"
+         Version="$(GitVersion)"
+         Tags="Instrument DMM Multimeter SCPI XML">
 
   <Description>
-    FTS_DMM is a generic OpenTAP DMM plugin that supports SCPI-based instruments
-    using XML-defined command sets. Test steps are fully generic (function,
-    measure, direct command, direct query), and adding support for a new DMM
-    requires only adding a new XML file—no code changes needed.
+    FTS DMM is a generic OpenTAP digital multimeter plugin for SCPI-based
+    instruments using XML-defined command sets. Test steps are fully generic
+    (function, measure, direct command, direct query). Adding a new DMM model
+    only requires a new XML file, no code changes.
 
-    More information: https://firstteststation.github.io/FTS_Website/
+    Open source (MIT License).
+
+    Models are validated on real hardware or against FTS Simulator,
+    see the README for the status of each model.
+
+    Part of the First TestStation (FTS) project.
+
+    <Status>Released</Status>
+    <Hardware>Fluke 8808A,Keysight 34401A</Hardware>
+    <Links>
+      <Link Name="FTS Website" Url="https://firstteststation.github.io/FTS_Website/" />
+      <Link Name="GitHub" Url="https://github.com/FirstTestStation/FTS-OpenTAP-DMM-Plugin" />
+      <Link Name="FTS Simulator" Url="https://github.com/FirstTestStation/FTS_SIMULATOR" />
+    </Links>
   </Description>
 
   <Owner>FirstTestStation</Owner>
+  <SourceUrl>https://github.com/FirstTestStation/FTS-OpenTAP-DMM-Plugin</SourceUrl>
+  <SourceLicense>MIT</SourceLicense>
 
   <Files>
 
-    <!-- Main Plugin -->
+    <!-- Main plugin DLL, SourcePath is relative to the bin output dir -->
     <File Path="Packages/FTS_DMM/FTS_DMM.dll" SourcePath="FTS_DMM.dll">
       <SetAssemblyInfo Attributes="Version"/>
     </File>
 
+    <!-- Instrument XML definitions -->
+    <File Path="Packages/FTS_DMM/DmmModels/*.xml" />
 
-    <File Path="Packages/FTS_DMM/DmmModels/*.xml"
-      SourcePath="Packages/FTS_DMM/DmmModels/*.xml" />
-
-    <File Path="Packages/FTS_DMM/Validation/*.TapPlan"
-          SourcePath="Packages/FTS_DMM/Validation/*.TapPlan" />
-    
-    <File Path="Packages/FTS_DMM/Validation/*.TapSettings"
-      SourcePath="Packages/FTS_DMM/Validation/*.TapSettings" />
+    <!-- Validation files: TapPlans, TapSettings, README -->
+    <File Path="Packages/FTS_DMM/Validation/*.*" />
 
     <File Path="Packages/FTS_DMM/Validation/Logs/*.txt"
-  SourcePath="Packages/FTS_DMM/Validation/Logs/*.txt" />
+          SourcePath="Packages/FTS_DMM/Validation/Logs/*.txt" />
 
     <!-- License -->
-    <File Path="Packages/FTS_DMM/LICENSE.txt" SourcePath="..\..\..\LICENSE"/>
+    <File Path="Packages/FTS_DMM/LICENSE.txt" SourcePath="../../../LICENSE"/>
 
   </Files>
 
